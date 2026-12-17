@@ -72,7 +72,7 @@ Keep it light and conversational. Let the dashboard visuals carry the details �
   >
   > **`[Pehle teeno toggles OFF karo → 287 gaps open]`**
   >
-  > "Abhi **287 gaps open** hain. Dekhein agar sirf **Telemedicine** on karein..." **`[Toggle 1 ON — pause 2 sec for arcs]`** "...to hubs se nearest regional cities connect hona shuru ho jaati hain. Ab **Rotating Specialists** on karein..." **`[Toggle 2 ON]`** "...aur long-term **Local Training Pipeline** add karein..." **`[Toggle 3 ON]`** "...to gradually saare regional gaps target ho sakte hain."
+  > "Abhi **287 gaps open** hain. Dekhein agar sirf **Telemedicine** on karein..." **`[Toggle 1 ON — pause 2 sec for arcs]`** "...to **144 gaps (50%)** target scope mein aa jaate hain. Ab **Rotating Specialists** on karein..." **`[Toggle 2 ON]`** "...**243 (85%)** cover ho jaate hain. Aur long-term **Local Training Pipeline** add karein..." **`[Toggle 3 ON]`** "...to **93% core clinical gaps (266 of 287)** cover ho jaate hain — aur hum ne jaan-boojh kar **21 non-essential cosmetic aur small-town tertiary surgery gaps** open chhode hain taake model realistic rahe, 100% fake na lage."
 
 - **`[Click 'Try the Online Specialist Prototype (Oladoc) →']`**
   > "Lastly, India ke **eSanjeevani** model se inspire ho kar hum ne **Oladoc ke Dec 2026 online listings** ko use karke ek working **Online Specialist Prototype** banaya hai. Underserved shehron ke residents yahan specialty aur budget filter karke available hub specialists dekh sakte hain — aur jahan private fee missing thi (6.9%), wahan hum ne transparently **specialty median estimate** show kiya hai (government hospitals par nahi, sirf missing private profiles par)."

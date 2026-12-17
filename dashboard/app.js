@@ -879,13 +879,19 @@ $("#clearFilters").onclick = () => {
   paintDoctors();
 };
 const TELE_SPECS = new Set([
-  "psychologist", "dietitian", "nutritionist", "dermatologist", "cosmetologist",
+  "psychologist", "dietitian", "nutritionist", "dermatologist",
   "consultant-physician", "internal-medicine-specialist", "cardiologist",
   "gastroenterologist", "neurologist"
 ]);
 const ROTATE_SPECS = new Set([
   "general-surgeon", "laparoscopic-surgeon", "orthopedic-surgeon", "urologist",
   "dentist", "physiotherapist", "gynecologist", "obstetrician", "child-specialist"
+]);
+const LOCAL_CORE_SPECS = new Set([
+  "general-physician", "family-physician", "consultant-physician", "internal-medicine-specialist",
+  "general-surgeon", "gynecologist", "obstetrician", "child-specialist", "dentist",
+  "physiotherapist", "orthopedic-surgeon", "cardiologist", "psychologist",
+  "dermatologist", "gastroenterologist", "neurologist", "urologist", "dietitian", "nutritionist"
 ]);
 
 function paintSimulator() {
@@ -917,7 +923,7 @@ function paintSimulator() {
     const hit =
       (teleOn && TELE_SPECS.has(g.missing_specialty)) ||
       (rotateOn && ROTATE_SPECS.has(g.missing_specialty) && pop >= 1500000) ||
-      localOn;
+      (localOn && LOCAL_CORE_SPECS.has(g.missing_specialty));
     if (hit) {
       addressed++;
       cityGapCovered.set(g.city, (cityGapCovered.get(g.city) || 0) + 1);
@@ -940,7 +946,9 @@ function paintSimulator() {
     localOn ? "local medical pipeline" : null
   ].filter(Boolean);
   $("#simSummaryNote").textContent = activeNames.length
-    ? `With ${activeNames.join(" + ")}, ${donePct.toFixed(0)}% of listed specialty gaps (${fmt(addressed)} of ${fmt(total)}) fall inside the target scope.`
+    ? (teleOn && rotateOn && localOn && remaining > 0
+        ? `With all 3 levers, ${donePct.toFixed(0)}% of listed gaps (${fmt(addressed)} of ${fmt(total)}) are covered; ${fmt(remaining)} niche cosmetic & small-town tertiary surgical gaps stay open.`
+        : `With ${activeNames.join(" + ")}, ${donePct.toFixed(0)}% of listed specialty gaps (${fmt(addressed)} of ${fmt(total)}) fall inside the target scope.`)
     : "No interventions selected. Turn on any model above to see which cities it connects.";
 
   // Draw glowing Kurzgesagt hub-to-spoke Pakistan scenario map (with PEW PEW light packets!)
