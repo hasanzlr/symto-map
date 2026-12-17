@@ -71,8 +71,11 @@ class DashboardHandler(BaseHTTPRequestHandler):
         if route == "/favicon.ico":
             return self.send_bytes(b"", "image/x-icon", 204)
         files = {"/": ("index.html", "text/html; charset=utf-8"),
+                 "/index.html": ("index.html", "text/html; charset=utf-8"),
+                 "/presentation.html": ("presentation.html", "text/html; charset=utf-8"),
                  "/styles.css": ("styles.css", "text/css; charset=utf-8"),
-                 "/app.js": ("app.js", "text/javascript; charset=utf-8")}
+                 "/app.js": ("app.js", "text/javascript; charset=utf-8"),
+                 "/data.json": ("data.json", "application/json; charset=utf-8")}
         if route not in files:
             return self.send_bytes(b"Not found", "text/plain; charset=utf-8", 404)
         filename, kind = files[route]

@@ -1053,11 +1053,13 @@ $("#motionToggle").onchange = e => document.documentElement.classList.toggle("mo
 async function start() {
   initTheme();
   try {
-    const response = await fetch("/api/data");
-    if (!response.ok) throw new Error("Could not load local data");
+    const isLocal = location.hostname === "127.0.0.1" || location.hostname === "localhost";
+    let response = await fetch(isLocal ? "/api/data" : "./data.json");
+    if (!response.ok) response = await fetch(isLocal ? "./data.json" : "/api/data");
+    if (!response.ok) throw new Error("Could not load dashboard data");
     data = await response.json();
   } catch (e) {
-    $(".main-area").innerHTML = `<div class="empty-state"><h3>Dashboard data could not be loaded.</h3><p>Start the local server with <code>python app.py</code> inside the dashboard folder.</p></div>`;
+    $(".main-area").innerHTML = `<div class="empty-state"><h3>Dashboard data could not be loaded.</h3><p>Run <code>python app.py</code> locally or deploy the <code>dashboard/</code> folder with <code>data.json</code>.</p></div>`;
     return;
   }
   try {
