@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en" data-theme="light" class="motion-on">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F5F5F7">
+  <title>SymptoMap PK · Find care and see the gaps</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght,ROND@6..144,100..1000,0..100&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#overview" aria-label="SymptoMap PK home"><span class="brand-mark">✚</span><span>SymptoMap <b>PK</b></span></a>
+      <div class="nav-label">WORKSPACE</div>
+      <button class="nav-item" data-view="finder"><span class="nav-icon">⌕</span><span>Find a specialist</span></button>
+      <button class="nav-item active" data-view="overview"><span class="nav-icon">▦</span><span>Healthcare gaps</span></button>
+      <div class="sidebar-spacer"></div>
+      <div class="source-card"><span class="live-dot"></span><span>Public snapshot</span><small>Directory data · 38 cities</small></div>
+      <button class="theme-switch" id="themeToggle" aria-label="Switch theme"><span id="themeIcon">◐</span><span id="themeLabel">Dark appearance</span></button>
+      <div class="sidebar-foot">Pakistan · Public data<br>Educational use</div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="breadcrumb"><span>SymptoMap PK</span><span class="crumb-slash">/</span><strong id="crumbTitle">Healthcare gaps</strong></div>
+        <div class="top-actions"><span class="snapshot-pill"><span class="live-dot"></span>Data snapshot</span><button class="icon-button" id="aboutButton" aria-label="About this dashboard" title="About this dashboard">i</button></div>
+      </header>
+
+      <section id="view-overview" class="view active" aria-labelledby="pageTitle">
+        <div class="page-heading">
+          <div><div class="eyebrow">PAKISTAN · PROVIDER ACCESS</div><h1 id="pageTitle">The access picture,<br class="desktop-break"> at a glance.</h1><p class="intro">A clear look at where public specialist listings cluster — and where coverage thins out.</p></div>
+          <div class="heading-controls"><label class="control-label" for="provinceFilter">Region</label><select id="provinceFilter" class="select-control"><option value="All">All regions</option></select><label class="toggle motion-toggle"><input id="motionToggle" type="checkbox" checked><span class="toggle-track"></span><span>Motion</span></label></div>
+        </div>
+
+        <section class="hero-card">
+          <div class="hero-copy"><div class="hero-kicker"><span class="hero-dot"></span>THE BIG PICTURE</div><h2>Doctor listings are concentrated in a handful of hubs.</h2><p id="heroDescription">Across 38 cities, the largest hubs hold most of the public directory listings in this snapshot.</p><button class="text-action" id="jumpToMap">Explore the city pattern <span>↘</span></button></div>
+          <div class="hero-stat"><div class="hero-number" id="hubShare">—</div><div class="hero-stat-label">of listed providers<br>are in <span id="hubCountLabel">7</span> major hubs</div><div class="hero-stat-foot">Oladoc directory snapshot</div></div>
+          <svg class="hero-orbit" viewBox="0 0 440 250" aria-hidden="true"><circle cx="253" cy="128" r="132"/><circle cx="253" cy="128" r="94"/><circle cx="253" cy="128" r="56"/><circle cx="253" cy="128" r="16"/><circle cx="375" cy="84" r="7"/><circle cx="154" cy="229" r="5"/><circle cx="364" cy="211" r="4"/></svg>
+        </section>
+
+        <div class="kpi-grid">
+          <article class="kpi-card"><div class="kpi-top"><span class="kpi-icon blue">⌖</span><span class="kpi-caption">PROVIDER SUPPLY</span></div><div class="kpi-value" id="totalListings">—</div><div class="kpi-label">directory listings across covered cities</div><div class="kpi-foot"><span class="status-pill blue-pill" id="cityCoverageLabel">38 cities</span><span class="muted">Oladoc snapshot</span></div></article>
+          <article class="kpi-card"><div class="kpi-top"><span class="kpi-icon coral">⌁</span><span class="kpi-caption">COVERAGE SIGNAL</span></div><div class="kpi-value" id="totalGaps">—</div><div class="kpi-label">city and common-specialty gaps</div><div class="kpi-foot"><span class="status-pill coral-pill" id="regionalGapLabel">31 regional cities</span><span class="muted">no listing found</span></div></article>
+          <article class="kpi-card"><div class="kpi-top"><span class="kpi-icon neutral">⌖</span><span class="kpi-caption">POPULATION CONTEXT</span></div><div class="kpi-value">2023</div><div class="kpi-label">PBS district census layer</div><div class="kpi-foot"><span class="status-pill neutral-pill">132 districts</span><span class="muted">crosswalk is shown</span></div></article>
+        </div>
+
+        <div class="section-heading"><div><div class="eyebrow">01 · WHERE PROVIDERS ARE</div><h2>Seven hubs. A very different scale.</h2></div><div class="section-note">Circle size shows directory listings<br>City location · provider count</div></div>
+        <div class="visual-grid map-row">
+          <article class="panel map-panel"><div class="panel-head"><div><h3>Listings across Pakistan</h3><p>More listings appear in the larger blue circles.</p></div><button class="panel-menu" aria-label="Map details" data-info="Map bubbles are positioned using the city coordinates supplied in the Power BI workbook. Bubble size represents listed provider count.">···</button></div>
+            <div class="map-legend"><span><i class="legend-dot blue-dot"></i>Major hub</span><span><i class="legend-dot grey-dot"></i>Regional city</span><span class="legend-right">Bubble area · provider listings</span></div>
+            <div id="pakistanMap" class="pakistan-map" role="img" aria-label="Map of Pakistan with provider listing bubbles by city"></div>
+          </article>
+          <article class="panel concentration-panel"><div class="panel-head"><div><h3>Supply is not evenly spread</h3><p>Average provider listings per city</p></div><button class="panel-menu" aria-label="Chart details" data-info="The averages compare 7 Tier 1 hub cities with the other 31 cities in the supplied city snapshot. This is directory coverage, not the full licensed workforce.">···</button></div>
+            <div class="compare-block"><div class="compare-title"><span>7 major hubs</span><b id="hubAverage">—</b></div><div class="compare-bar"><span id="hubBar"></span></div><div class="compare-sub">Average listings per city</div></div>
+            <div class="compare-block secondary-compare"><div class="compare-title"><span id="otherCityLabel">31 other cities</span><b id="regionalAverage">—</b></div><div class="compare-bar muted-bar"><span id="regionalBar"></span></div><div class="compare-sub">Average listings per city</div></div>
+            <div class="ratio-callout"><span class="ratio-icon">↗</span><div><b id="scaleRatio">—</b><span>higher average listing volume<br>in the seven major hubs</span></div></div>
+            <div class="micro-note">Counts come from a public doctor directory snapshot; they do not represent all practising doctors.</div>
+          </article>
+        </div>
+
+        <div class="section-heading gap-heading"><div><div class="eyebrow">02 · WHAT IS MISSING</div><h2>Specialty listings thin out beyond the hubs.</h2></div><div class="section-note">Filter a city to see what appears<br>in the public directory snapshot.</div></div>
+        <div class="visual-grid gap-row">
+          <article class="panel gap-panel"><div class="panel-head"><div><h3>City × specialty coverage</h3><p>Top regional cities against frequently available specialties.</p></div><div class="filter-inline"><label for="gapCityFilter">City</label><select id="gapCityFilter" class="select-control compact"><option value="All">All cities</option></select></div></div>
+            <div class="heatmap-wrap"><div id="coverageMatrix" class="coverage-matrix"></div></div><div class="heatmap-legend"><span><i class="cell-key present-key">✓</i>Listing found</span><span><i class="cell-key missing-key">!</i>No listing found</span><span class="legend-right">Snapshot coverage · not facility verification</span></div>
+          </article>
+          <article class="panel gap-summary"><div class="panel-head"><div><h3>Where gaps repeat</h3><p>Common specialties missing from the most cities.</p></div></div><div id="specialtyGapList" class="gap-list"></div><div class="gap-insight"><span class="insight-mark">i</span><span>“Missing” means no listing in this snapshot — it does not prove no clinician practises there.</span></div></article>
+        </div>
+
+        <div class="section-heading census-heading"><div><div class="eyebrow">03 · POPULATION LENS</div><h2>Put directory supply beside district scale.</h2></div><div class="section-note">PBS Census 2023 population<br>with city-to-district proxy notes</div></div>
+        <article class="panel census-panel"><div class="panel-head"><div><h3>Provider listings and population context</h3><p>City listings beside the population of the mapped census district.</p></div><label class="search-wrap"><span>⌕</span><input id="censusSearch" type="search" placeholder="Find a city" aria-label="Find a city"></label></div><div class="table-scroll"><table class="data-table"><thead><tr><th>CITY</th><th>REGION</th><th class="num">LISTINGS</th><th class="num">SPECIALTIES</th><th class="num">PBS POPULATION</th><th>CENSUS UNIT</th><th>JOIN NOTE</th></tr></thead><tbody id="censusTable"></tbody></table></div><div class="table-foot"><span>Population is district context, not an estimate of healthcare demand.</span><button class="text-action" id="openDistricts">Browse all PBS districts <span>↗</span></button></div></article>
+        <div class="recommendation-card"><div class="recommendation-icon">✦</div><div><div class="eyebrow">A PRACTICAL NEXT STEP</div><h3>Validate the gaps, then pilot closer-to-home access.</h3><p>Confirm local coverage with district health offices. Consider rotating specialist sessions or teleconsultation pilots, then measure referral access and continuity.</p></div><span class="recommendation-tag">Options to evaluate</span></div>
+        <footer class="page-footer"><span>SymptoMap PK · Descriptive, public-source analysis</span><button class="footer-link" id="footerAbout">Sources & limitations</button></footer>
+      </section>
+
+      <section id="view-finder" class="view" aria-labelledby="finderTitle">
+        <div class="page-heading finder-heading"><div><div class="eyebrow">PUBLIC DIRECTORY · PATIENT VIEW</div><h1 id="finderTitle">Find a specialist<br>near your city.</h1><p class="intro">Filter public directory listings by city, specialty and listed fee. Confirm current details with the provider.</p></div><div class="find-illustration"><div class="illustration-ring ring-one"></div><div class="illustration-ring ring-two"></div><div class="illustration-cross">+</div></div></div>
+        <article class="panel finder-controls"><div class="finder-control-grid"><label class="field"><span>City</span><select id="doctorCity" class="select-control"><option value="All">All covered cities</option></select></label><label class="field"><span>Specialty</span><select id="doctorSpecialty" class="select-control"><option value="All">All specialties</option></select></label><label class="field"><span>Maximum listed fee</span><select id="doctorBudget" class="select-control"><option value="50000">Any listed fee</option><option value="1000">Up to PKR 1,000</option><option value="2000">Up to PKR 2,000</option><option value="3000">Up to PKR 3,000</option><option value="5000">Up to PKR 5,000</option><option value="10000">Up to PKR 10,000</option></select></label><label class="field"><span>Search provider</span><input id="doctorSearch" class="text-input" type="search" placeholder="Provider name"></label><label class="field"><span>Optional reference topic</span><input id="issueSearch" class="text-input" type="search" placeholder="Disease or symptom"></label></div><div class="finder-actions"><span class="finder-disclaimer">Reference search is educational and does not diagnose.</span><button class="clear-button" id="clearFilters">Clear filters</button></div></article>
+        <div class="result-header"><div><div class="eyebrow">DIRECTORY MATCHES</div><h2 id="resultsTitle">Listed providers</h2></div><span class="result-count" id="resultCount">— results</span></div><div id="doctorResults" class="doctor-grid"></div><div class="load-more hidden" id="loadMoreWrap"><span id="shownResultsNote"></span><button id="loadMore" class="load-more-button">Show more providers</button></div><div id="noResults" class="empty-state hidden"><div class="empty-icon">⌕</div><h3>No listing matches those filters.</h3><p>Try another city, specialty, or fee range.</p></div>
+        <div class="availability-note"><span>i</span><div><b>Confirm before you travel</b><p>The snapshot has city and directory links, but it does not include clinic street addresses, verified appointment times, live availability or booking status. Use the original listing to confirm.</p></div></div>
+        <footer class="page-footer"><span>Public-source directory listing · not an endorsement</span><button class="footer-link" id="finderAbout">About this data</button></footer>
+      </section>
+    </main>
+  </div>
+
+  <nav class="mobile-nav" aria-label="Mobile navigation"><button class="active" data-view="overview"><span>▦</span>Gaps</button><button data-view="finder"><span>⌕</span>Find care</button><button id="mobileTheme"><span>◐</span>Theme</button></nav>
+  <div class="scrim hidden" id="dialogScrim" role="presentation"><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><div class="dialog-head"><div><div class="eyebrow">SymptoMap PK</div><h2 id="dialogTitle">About this dashboard</h2></div><button class="dialog-close" id="dialogClose" aria-label="Close dialog">×</button></div><div id="dialogBody" class="dialog-body"></div></section></div>
+  <div id="toast" class="toast" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
+
+
