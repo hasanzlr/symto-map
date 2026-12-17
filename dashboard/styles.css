@@ -329,6 +329,12 @@ html.motion-on .scene-traveler{animation:kg-route-hop 4.2s var(--ease-out-expo) 
 
 .sim-metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
 .sim-metric-box{background:var(--accent-soft);border-radius:16px;padding:13px 15px}
+.sim-metric-box.resolved-box{background:rgba(52,211,153,.18)}
+.sim-metric-box.resolved-box .sim-big-num{color:#059669}
+:root[data-theme="dark"] .sim-metric-box.resolved-box .sim-big-num{color:#34D399}
+.sim-metric-box.open-box{background:rgba(244,146,124,.2)}
+.sim-metric-box.open-box .sim-big-num{color:#C2410C}
+:root[data-theme="dark"] .sim-metric-box.open-box .sim-big-num{color:#FF7A8F}
 .sim-metric-box.muted-box{background:var(--surface-2)}
 .sim-big-num{font-size:30px;font-weight:700;letter-spacing:-.04em;line-height:1;color:var(--accent)}
 .sim-metric-box.muted-box .sim-big-num{color:var(--text)}
