@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#F5F5F7">
-  <title>SymptoMap PK · Find care and see the gaps</title>
+  <title>SymptoMap PK · Doctor access and symptom patterns in Pakistan</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23007AFF'/%3E%3Cpath d='M16 9v14M9 16h14' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght,ROND@6..144,100..1000,0..100&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
@@ -11,83 +12,698 @@
 <body>
   <div class="app-shell">
     <aside class="sidebar" aria-label="Main navigation">
-      <a class="brand" href="#overview" aria-label="SymptoMap PK home"><span class="brand-mark">✚</span><span>SymptoMap <b>PK</b></span></a>
-      <div class="nav-label">WORKSPACE</div>
-      <button class="nav-item" data-view="finder"><span class="nav-icon">⌕</span><span>Find a specialist</span></button>
+      <a class="brand" href="#overview" aria-label="SymptoMap PK home"><span class="brand-mark">+</span><span>SymptoMap <b>PK</b></span></a>
+      <div class="nav-label">VIEWS</div>
       <button class="nav-item active" data-view="overview"><span class="nav-icon">▦</span><span>Healthcare gaps</span></button>
+      <button class="nav-item" data-view="finder"><span class="nav-icon">⌕</span><span>Find a specialist</span></button>
       <div class="sidebar-spacer"></div>
-      <div class="source-card"><span class="live-dot"></span><span>Public snapshot</span><small>Directory data · 38 cities</small></div>
-      <button class="theme-switch" id="themeToggle" aria-label="Switch theme"><span id="themeIcon">◐</span><span id="themeLabel">Dark appearance</span></button>
-      <div class="sidebar-foot">Pakistan · Public data<br>Educational use</div>
+      <div class="source-card"><span class="live-dot"></span><span>Public data snapshot</span><small>38 cities · 1,248 conditions</small></div>
+      <button class="theme-switch" id="themeToggle" aria-label="Switch theme"><span id="themeIcon">◐</span><span id="themeLabel">Dark mode</span></button>
+      <div class="sidebar-foot">Oladoc, PBS 2023 Census,<br>Wikidata, NHS, MedlinePlus</div>
     </aside>
 
     <main class="main-area">
       <header class="topbar">
         <div class="breadcrumb"><span>SymptoMap PK</span><span class="crumb-slash">/</span><strong id="crumbTitle">Healthcare gaps</strong></div>
-        <div class="top-actions"><span class="snapshot-pill"><span class="live-dot"></span>Data snapshot</span><button class="icon-button" id="aboutButton" aria-label="About this dashboard" title="About this dashboard">i</button></div>
+        <div class="top-actions">
+          <button class="ghost-pill" id="allClustersBtn">All 16 symptom groups</button>
+          <button class="icon-button" id="aboutButton" aria-label="Sources and limits" title="Sources and limits">i</button>
+        </div>
       </header>
 
       <section id="view-overview" class="view active" aria-labelledby="pageTitle">
         <div class="page-heading">
-          <div><div class="eyebrow">PAKISTAN · PROVIDER ACCESS</div><h1 id="pageTitle">The access picture,<br class="desktop-break"> at a glance.</h1><p class="intro">A clear look at where public specialist listings cluster — and where coverage thins out.</p></div>
-          <div class="heading-controls"><label class="control-label" for="provinceFilter">Region</label><select id="provinceFilter" class="select-control"><option value="All">All regions</option></select><label class="toggle motion-toggle"><input id="motionToggle" type="checkbox" checked><span class="toggle-track"></span><span>Motion</span></label></div>
+          <div>
+            <div class="eyebrow">PAKISTAN HEALTHCARE DIRECTORY · 38 CITIES</div>
+            <h1 id="pageTitle">Where specialists are listed,<br class="desktop-break"> and where they are missing.</h1>
+            <p class="intro">Public doctor listings from Oladoc paired with 2023 Census district populations and medical symptom reference data.</p>
+          </div>
+          <div class="heading-controls">
+            <label class="control-label" for="provinceFilter">Province</label>
+            <select id="provinceFilter" class="select-control"><option value="All">All provinces</option></select>
+            <label class="toggle motion-toggle"><input id="motionToggle" type="checkbox" checked><span class="toggle-track"></span><span>Motion</span></label>
+          </div>
         </div>
 
-        <section class="hero-card">
-          <div class="hero-copy"><div class="hero-kicker"><span class="hero-dot"></span>THE BIG PICTURE</div><h2>Doctor listings are concentrated in a handful of hubs.</h2><p id="heroDescription">Across 38 cities, the largest hubs hold most of the public directory listings in this snapshot.</p><button class="text-action" id="jumpToMap">Explore the city pattern <span>↘</span></button></div>
-          <div class="hero-stat"><div class="hero-number" id="hubShare">—</div><div class="hero-stat-label">of listed providers<br>are in <span id="hubCountLabel">7</span> major hubs</div><div class="hero-stat-foot">Oladoc directory snapshot</div></div>
-          <svg class="hero-orbit" viewBox="0 0 440 250" aria-hidden="true"><circle cx="253" cy="128" r="132"/><circle cx="253" cy="128" r="94"/><circle cx="253" cy="128" r="56"/><circle cx="253" cy="128" r="16"/><circle cx="375" cy="84" r="7"/><circle cx="154" cy="229" r="5"/><circle cx="364" cy="211" r="4"/></svg>
+        <section class="hero-card reveal">
+          <div class="hero-copy">
+            <div class="hero-kicker"><span class="hero-dot"></span>KEY FINDING</div>
+            <h2>7 major cities hold most of Pakistan's listed doctors.</h2>
+            <p id="heroDescription">Across 38 cities in this Oladoc snapshot, 7 major hubs account for 90.8% of listed doctors while 31 smaller cities share the remaining 9.2%.</p>
+            <button class="text-action" id="jumpToMap">Jump to the city map <span>↘</span></button>
+          </div>
+          <div class="hero-visual">
+            <div class="hero-stat">
+              <div class="hero-number" id="hubShare">—</div>
+              <div class="hero-stat-label">of listed doctors are in <span id="hubCountLabel">7</span> major cities</div>
+            </div>
+            <div class="waffle-wrap">
+              <div class="waffle-grid" id="heroWaffle" role="img" aria-label="100-dot visual showing share of doctors in major hubs versus regional cities"></div>
+              <div class="waffle-caption"><span><i class="waffle-key hub"></i>7 major hubs</span><span><i class="waffle-key reg"></i>31 regional cities</span><span class="waffle-unit">1 dot = 1%</span></div>
+            </div>
+          </div>
         </section>
 
         <div class="kpi-grid">
-          <article class="kpi-card"><div class="kpi-top"><span class="kpi-icon blue">⌖</span><span class="kpi-caption">PROVIDER SUPPLY</span></div><div class="kpi-value" id="totalListings">—</div><div class="kpi-label">directory listings across covered cities</div><div class="kpi-foot"><span class="status-pill blue-pill" id="cityCoverageLabel">38 cities</span><span class="muted">Oladoc snapshot</span></div></article>
-          <article class="kpi-card"><div class="kpi-top"><span class="kpi-icon coral">⌁</span><span class="kpi-caption">COVERAGE SIGNAL</span></div><div class="kpi-value" id="totalGaps">—</div><div class="kpi-label">city and common-specialty gaps</div><div class="kpi-foot"><span class="status-pill coral-pill" id="regionalGapLabel">31 regional cities</span><span class="muted">no listing found</span></div></article>
-          <article class="kpi-card"><div class="kpi-top"><span class="kpi-icon neutral">⌖</span><span class="kpi-caption">POPULATION CONTEXT</span></div><div class="kpi-value">2023</div><div class="kpi-label">PBS district census layer</div><div class="kpi-foot"><span class="status-pill neutral-pill">132 districts</span><span class="muted">crosswalk is shown</span></div></article>
+          <article class="kpi-card">
+            <div class="kpi-top"><span class="kpi-icon blue">⌖</span><span class="kpi-caption">LISTED DOCTORS</span></div>
+            <div class="kpi-value" id="totalListings">—</div>
+            <div class="kpi-label">public directory listings in this snapshot</div>
+            <div class="kpi-foot"><span class="status-pill blue-pill" id="cityCoverageLabel">38 cities</span><span class="muted">Oladoc</span></div>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-top"><span class="kpi-icon coral">!</span><span class="kpi-caption">MISSING SPECIALTIES</span></div>
+            <div class="kpi-value" id="totalGaps">—</div>
+            <div class="kpi-label">city and common-specialty gaps found</div>
+            <div class="kpi-foot"><span class="status-pill coral-pill" id="regionalGapLabel">31 regional cities</span><span class="muted">no listing found</span></div>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-top"><span class="kpi-icon neutral">✚</span><span class="kpi-caption">REFERENCE DATA</span></div>
+            <div class="kpi-value">1,248</div>
+            <div class="kpi-label">conditions across 193 tracked symptoms</div>
+            <div class="kpi-foot"><span class="status-pill neutral-pill">16 groups</span><span class="muted">Wikidata, NHS, MedlinePlus</span></div>
+          </article>
         </div>
 
-        <div class="section-heading"><div><div class="eyebrow">01 · WHERE PROVIDERS ARE</div><h2>Seven hubs. A very different scale.</h2></div><div class="section-note">Circle size shows directory listings<br>City location · provider count</div></div>
+        <!-- SECTION 01: MAP + HUB COMPARISON -->
+        <div class="section-heading">
+          <div><div class="eyebrow">01 · WHERE DOCTORS ARE LISTED</div><h2>Major cities average far more listings per city.</h2></div>
+          <div class="section-note">Click any city circle to inspect<br>its counts, fees, and gaps</div>
+        </div>
         <div class="visual-grid map-row">
-          <article class="panel map-panel"><div class="panel-head"><div><h3>Listings across Pakistan</h3><p>More listings appear in the larger blue circles.</p></div><button class="panel-menu" aria-label="Map details" data-info="Map bubbles are positioned using the city coordinates supplied in the Power BI workbook. Bubble size represents listed provider count.">···</button></div>
-            <div class="map-legend"><span><i class="legend-dot blue-dot"></i>Major hub</span><span><i class="legend-dot grey-dot"></i>Regional city</span><span class="legend-right">Bubble area · provider listings</span></div>
-            <div id="pakistanMap" class="pakistan-map" role="img" aria-label="Map of Pakistan with provider listing bubbles by city"></div>
+          <article class="panel map-panel">
+            <div class="panel-head">
+              <div><h3>Doctor listings across 38 cities</h3><p>Glowing blue circles show the 7 major hubs. Warm amber circles show the 31 regional cities.</p></div>
+              <button class="panel-menu" aria-label="Map notes" data-info="Circle size reflects listed doctor count on Oladoc. Click any circle to see city details and highlight it in the tables below.">···</button>
+            </div>
+            <div class="map-legend">
+              <span><i class="legend-dot blue-dot"></i>Major hub (7)</span>
+              <span><i class="legend-dot amber-dot"></i>Regional city (31)</span>
+              <span class="legend-right">Click a city to inspect</span>
+            </div>
+            <div class="map-stage">
+              <div id="pakistanMap" class="pakistan-map" role="group" aria-label="Interactive map of Pakistan showing doctor listing counts by city"></div>
+              <div id="mapTooltip" class="map-tooltip" aria-live="polite"></div>
+            </div>
+            <div id="selectedCityBar" class="selected-city-bar hidden"></div>
           </article>
-          <article class="panel concentration-panel"><div class="panel-head"><div><h3>Supply is not evenly spread</h3><p>Average provider listings per city</p></div><button class="panel-menu" aria-label="Chart details" data-info="The averages compare 7 Tier 1 hub cities with the other 31 cities in the supplied city snapshot. This is directory coverage, not the full licensed workforce.">···</button></div>
-            <div class="compare-block"><div class="compare-title"><span>7 major hubs</span><b id="hubAverage">—</b></div><div class="compare-bar"><span id="hubBar"></span></div><div class="compare-sub">Average listings per city</div></div>
-            <div class="compare-block secondary-compare"><div class="compare-title"><span id="otherCityLabel">31 other cities</span><b id="regionalAverage">—</b></div><div class="compare-bar muted-bar"><span id="regionalBar"></span></div><div class="compare-sub">Average listings per city</div></div>
-            <div class="ratio-callout"><span class="ratio-icon">↗</span><div><b id="scaleRatio">—</b><span>higher average listing volume<br>in the seven major hubs</span></div></div>
-            <div class="micro-note">Counts come from a public doctor directory snapshot; they do not represent all practising doctors.</div>
+
+          <article class="panel concentration-panel">
+            <div class="panel-head">
+              <div><h3>Average listings per city</h3><p>7 major hubs compared with 31 regional cities</p></div>
+              <button class="panel-menu" aria-label="Comparison notes" data-info="Averages compare the 7 Tier 1 hub cities against the 31 regional cities in the Oladoc directory snapshot.">···</button>
+            </div>
+            <div class="compare-block">
+              <div class="compare-title"><span>7 major hubs</span><b id="hubAverage">—</b></div>
+              <div class="compare-bar"><span id="hubBar"></span></div>
+              <div class="compare-sub">Average listed doctors per city</div>
+            </div>
+            <div class="compare-block secondary-compare">
+              <div class="compare-title"><span id="otherCityLabel">31 regional cities</span><b id="regionalAverage">—</b></div>
+              <div class="compare-bar muted-bar"><span id="regionalBar"></span></div>
+              <div class="compare-sub">Average listed doctors per city</div>
+            </div>
+            <div class="ratio-callout">
+              <span class="ratio-icon">↗</span>
+              <div><b id="scaleRatio">—</b><span>more listings per city in the 7 major hubs</span></div>
+            </div>
+            <div class="fee-strip-wrap">
+              <div class="fee-strip-head"><span>Listed consultation fees (7,575 doctors)</span><b id="medianFeeLabel">Median PKR 2,000</b></div>
+              <div class="fee-strip" id="feeStrip" aria-label="Consultation fee breakdown across three price bands"></div>
+              <div class="fee-strip-legend" id="feeStripLegend"></div>
+            </div>
           </article>
         </div>
 
-        <div class="section-heading gap-heading"><div><div class="eyebrow">02 · WHAT IS MISSING</div><h2>Specialty listings thin out beyond the hubs.</h2></div><div class="section-note">Filter a city to see what appears<br>in the public directory snapshot.</div></div>
+        <!-- SECTION 02: SPECIALTY GAPS -->
+        <div class="section-heading gap-heading">
+          <div><div class="eyebrow">02 · MISSING SPECIALTIES</div><h2>Common specialists drop off outside the major hubs.</h2></div>
+          <div class="section-note">Select any city to pin it<br>in the coverage grid</div>
+        </div>
         <div class="visual-grid gap-row">
-          <article class="panel gap-panel"><div class="panel-head"><div><h3>City × specialty coverage</h3><p>Top regional cities against frequently available specialties.</p></div><div class="filter-inline"><label for="gapCityFilter">City</label><select id="gapCityFilter" class="select-control compact"><option value="All">All cities</option></select></div></div>
-            <div class="heatmap-wrap"><div id="coverageMatrix" class="coverage-matrix"></div></div><div class="heatmap-legend"><span><i class="cell-key present-key">✓</i>Listing found</span><span><i class="cell-key missing-key">!</i>No listing found</span><span class="legend-right">Snapshot coverage · not facility verification</span></div>
+          <article class="panel gap-panel">
+            <div class="panel-head">
+              <div><h3>City by specialty coverage</h3><p>Regional cities with the most missing common specialties.</p></div>
+              <div class="filter-inline">
+                <label for="gapCityFilter">City</label>
+                <select id="gapCityFilter" class="select-control compact"><option value="All">Top 8 gap cities</option></select>
+              </div>
+            </div>
+            <div class="heatmap-wrap"><div id="coverageMatrix" class="coverage-matrix"></div></div>
+            <div class="heatmap-legend">
+              <span><i class="cell-key present-key">✓</i>Listing found</span>
+              <span><i class="cell-key missing-key">!</i>No listing found</span>
+              <span class="legend-right">Oladoc snapshot coverage</span>
+            </div>
           </article>
-          <article class="panel gap-summary"><div class="panel-head"><div><h3>Where gaps repeat</h3><p>Common specialties missing from the most cities.</p></div></div><div id="specialtyGapList" class="gap-list"></div><div class="gap-insight"><span class="insight-mark">i</span><span>“Missing” means no listing in this snapshot — it does not prove no clinician practises there.</span></div></article>
+
+          <article class="panel gap-summary">
+            <div class="panel-head"><div><h3>Most often missing</h3><p>Specialties absent from the most cities.</p></div></div>
+            <div id="specialtyGapList" class="gap-list"></div>
+            <div class="gap-insight"><span class="insight-mark">i</span><span>A missing entry means no Oladoc listing appeared in this snapshot. Note: Lahore shows 0 Dentists due to a source scrape gap.</span></div>
+          </article>
         </div>
 
-        <div class="section-heading census-heading"><div><div class="eyebrow">03 · POPULATION LENS</div><h2>Put directory supply beside district scale.</h2></div><div class="section-note">PBS Census 2023 population<br>with city-to-district proxy notes</div></div>
-        <article class="panel census-panel"><div class="panel-head"><div><h3>Provider listings and population context</h3><p>City listings beside the population of the mapped census district.</p></div><label class="search-wrap"><span>⌕</span><input id="censusSearch" type="search" placeholder="Find a city" aria-label="Find a city"></label></div><div class="table-scroll"><table class="data-table"><thead><tr><th>CITY</th><th>REGION</th><th class="num">LISTINGS</th><th class="num">SPECIALTIES</th><th class="num">PBS POPULATION</th><th>CENSUS UNIT</th><th>JOIN NOTE</th></tr></thead><tbody id="censusTable"></tbody></table></div><div class="table-foot"><span>Population is district context, not an estimate of healthcare demand.</span><button class="text-action" id="openDistricts">Browse all PBS districts <span>↗</span></button></div></article>
-        <div class="recommendation-card"><div class="recommendation-icon">✦</div><div><div class="eyebrow">A PRACTICAL NEXT STEP</div><h3>Validate the gaps, then pilot closer-to-home access.</h3><p>Confirm local coverage with district health offices. Consider rotating specialist sessions or teleconsultation pilots, then measure referral access and continuity.</p></div><span class="recommendation-tag">Options to evaluate</span></div>
-        <footer class="page-footer"><span>SymptoMap PK · Descriptive, public-source analysis</span><button class="footer-link" id="footerAbout">Sources & limitations</button></footer>
+        <!-- SECTION 03: SYMPTOMS -> MISSING SPECIALISTS (TRACK A MADE SIMPLE) -->
+        <div class="section-heading bridge-heading">
+          <div>
+            <div class="eyebrow">03 · SYMPTOM PATTERNS AND CARE GAPS</div>
+            <h2>The strongest symptom pairs point straight to missing specialists.</h2>
+          </div>
+          <div class="section-note">3 everyday health areas<br>from 1,248 medical reference entries</div>
+        </div>
+
+        <div class="story-tabs reveal" id="storyTabs" role="tablist" aria-label="Choose a symptom area">
+          <button class="story-tab active" role="tab" aria-selected="true" data-story="heart">
+            <div class="story-tab-head">
+              <span class="kg-icon heart-icon" aria-hidden="true">
+                <svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="16" class="kg-bg"/><path class="kg-pulse" d="M7 19h5l2.5-6 4 12 3-8 2 2h5.5"/></svg>
+              </span>
+              <span class="story-tab-kicker">HEART &amp; BREATHING</span>
+            </div>
+            <strong>Chest pain + Shortness of breath</strong>
+            <small>5.5× more likely together · Cardiologist missing in 18 cities</small>
+          </button>
+          <button class="story-tab" role="tab" aria-selected="false" data-story="mental">
+            <div class="story-tab-head">
+              <span class="kg-icon mental-icon" aria-hidden="true">
+                <svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="16" class="kg-bg"/><circle cx="14" cy="18" r="5.5" class="kg-node"/><circle cx="22" cy="18" r="5.5" class="kg-node-alt"/></svg>
+              </span>
+              <span class="story-tab-kicker">MENTAL HEALTH</span>
+            </div>
+            <strong>Anxiety + Depression</strong>
+            <small>8.4× more likely together · Psychologist missing in 17 cities</small>
+          </button>
+          <button class="story-tab" role="tab" aria-selected="false" data-story="stomach">
+            <div class="story-tab-head">
+              <span class="kg-icon stomach-icon" aria-hidden="true">
+                <svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="16" class="kg-bg"/><circle cx="12" cy="14" r="3" class="kg-node"/><circle cx="24" cy="14" r="3" class="kg-node"/><circle cx="18" cy="23" r="3.5" class="kg-node-alt"/><path class="kg-link" d="M14 15.5l4 6 4-6"/></svg>
+              </span>
+              <span class="story-tab-kicker">STOMACH &amp; DIGESTIVE</span>
+            </div>
+            <strong>Diarrhea + Nausea + Vomiting</strong>
+            <small>6.7× more likely together · Gastroenterologist missing in 17 cities</small>
+          </button>
+        </div>
+
+        <div class="visual-grid bridge-row">
+          <article class="panel bridge-left">
+            <div class="panel-head">
+              <div><h3 id="storyLeftTitle">Symptoms that appear together</h3><p id="storyLeftSub">How often these symptoms co-occur across 1,248 medical conditions.</p></div>
+            </div>
+            <div id="storyPairBars" class="pair-bars"></div>
+            <div class="story-examples">
+              <div class="mini-label">EXAMPLE CONDITIONS IN THIS GROUP</div>
+              <div id="storyExamples" class="chip-row"></div>
+            </div>
+            <div class="symptom-picker-box">
+              <div class="mini-label">PICK A SYMPTOM TO SEE ITS TOP 5 COMPANIONS</div>
+              <div id="symptomPills" class="pill-row"></div>
+              <div id="companionBars" class="companion-bars"></div>
+            </div>
+          </article>
+
+          <article class="panel bridge-right">
+            <div class="panel-head">
+              <div><h3 id="storyRightTitle">Where that specialist is missing</h3><p id="storyRightSub">Regional cities with and without a listed specialist.</p></div>
+            </div>
+            <div class="bridge-stat-row">
+              <div class="bridge-big-stat">
+                <div class="bridge-big-num" id="storyMissingCount">—</div>
+                <div class="bridge-big-label" id="storyMissingLabel">cities without a listed specialist</div>
+              </div>
+              <div class="bridge-ratio-bar-wrap">
+                <div class="bridge-bar-labels"><span id="storyCoveredLbl">Covered</span><span id="storyMissingLbl">No listing</span></div>
+                <div class="bridge-bar"><span class="covered-seg" id="storyCoveredSeg"></span><span class="missing-seg" id="storyMissingSeg"></span></div>
+              </div>
+            </div>
+            <div class="mini-label" style="margin-top:16px">CITIES WITHOUT A LISTING IN THIS SNAPSHOT</div>
+            <div id="storyMissingCities" class="missing-city-chips"></div>
+            <div class="bridge-actions">
+              <button class="primary-button" id="storyFindBtn">Find listed specialists →</button>
+              <span class="micro-note">Reference symptom links are educational and do not diagnose.</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- SECTION 04: POPULATION CONTEXT -->
+        <div class="section-heading census-heading">
+          <div><div class="eyebrow">04 · DISTRICT POPULATION (PBS 2023 CENSUS)</div><h2>Large districts still have very few listed doctors.</h2></div>
+          <div class="section-note">PBS 2023 district population<br>paired with Oladoc city listings</div>
+        </div>
+
+        <div class="spotlight-grid" id="censusSpotlight"></div>
+
+        <article class="panel census-panel">
+          <div class="panel-head">
+            <div>
+              <h3>Listed doctors per 100,000 district residents</h3>
+              <p>Comparing major hubs with Pakistan's largest underserved districts (exact district-name matches only).</p>
+            </div>
+            <div class="map-legend" style="margin-top:0">
+              <span><i class="legend-dot blue-dot"></i>Major hub</span>
+              <span><i class="legend-dot coral-dot"></i>Large regional district</span>
+            </div>
+          </div>
+          <div id="perCapitaBars" class="per-capita-bars"></div>
+          <div class="table-foot">
+            <span>Oladoc listings divided by PBS 2023 district population (directory density, not total licensed doctors).</span>
+            <div class="table-foot-actions">
+              <button class="text-action" id="openCityTable">View all 38 cities <span>↗</span></button>
+              <button class="text-action" id="openDistricts">All 132 PBS districts <span>↗</span></button>
+            </div>
+          </div>
+        </article>
+
+        <!-- SECTION 05: REAL-WORLD SOLUTIONS & HYPOTHETICAL PAKISTAN SIMULATOR -->
+        <div class="section-heading solutions-heading">
+          <div>
+            <div class="eyebrow">05 · HOW OTHER COUNTRIES SOLVED THIS</div>
+            <h2>Three proven government models Pakistan could adapt.</h2>
+          </div>
+          <div class="section-note">Verified public health programs<br>plus an illustrative scenario below</div>
+        </div>
+
+        <div class="cases-grid">
+          <!-- CARD 1: INDIA eSANJEEVANI — KURZGESAGT TELEMEDICINE SKYLINE TO VILLAGE CLINICS -->
+          <article class="case-card">
+            <div class="case-scene kg-scene" aria-hidden="true">
+              <svg viewBox="0 0 360 185" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="kgSky1" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#0F173A"/>
+                    <stop offset="65%" stop-color="#1D2E68"/>
+                    <stop offset="100%" stop-color="#274785"/>
+                  </linearGradient>
+                  <radialGradient id="kgGlowCyan" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#22D3EE" stop-opacity=".55"/>
+                    <stop offset="100%" stop-color="#22D3EE" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+                <!-- Deep Kurzgesagt sky -->
+                <rect width="360" height="185" rx="16" fill="url(#kgSky1)"/>
+                <!-- Twinkling stars -->
+                <circle class="kg-star" cx="32" cy="24" r="1.5"/>
+                <circle class="kg-star s2" cx="136" cy="20" r="1.8"/>
+                <circle class="kg-star s3" cx="210" cy="34" r="1.4"/>
+                <circle class="kg-star s2" cx="324" cy="24" r="1.6"/>
+                <circle class="kg-star" cx="276" cy="18" r="1.2"/>
+                <circle class="kg-star s3" cx="164" cy="48" r="1.2"/>
+
+                <!-- Soft cyan halo behind signal tower -->
+                <circle cx="88" cy="54" r="46" fill="url(#kgGlowCyan)"/>
+
+                <!-- Layered geometric hills (back & front) -->
+                <path d="M0,148 Q90,118 190,136 T360,122 L360,185 L0,185 Z" fill="#134E6F"/>
+                <path d="M0,156 Q130,144 235,134 Q305,126 360,142 L360,185 L0,185 Z" fill="#0F766E"/>
+                <path d="M0,164 Q100,158 195,166 T360,156 L360,185 L0,185 Z" fill="#10B981"/>
+
+                <!-- Left: Major Hub City Skyline + Hospital Tower -->
+                <rect x="20" y="96" width="24" height="66" rx="3" fill="#2A3E80"/>
+                <rect x="25" y="104" width="5" height="6" rx="1" fill="#FDE047"/>
+                <rect x="34" y="104" width="5" height="6" rx="1" fill="#FDE047"/>
+                <rect x="25" y="116" width="5" height="6" rx="1" fill="#93C5FD"/>
+                <rect x="34" y="128" width="5" height="6" rx="1" fill="#FDE047"/>
+
+                <rect x="116" y="108" width="22" height="54" rx="3" fill="#2A3E80"/>
+                <rect x="121" y="116" width="4" height="6" rx="1" fill="#93C5FD"/>
+                <rect x="129" y="126" width="4" height="6" rx="1" fill="#FDE047"/>
+
+                <!-- Main Hub Hospital -->
+                <rect x="48" y="72" width="64" height="90" rx="6" fill="#F8FAFC"/>
+                <rect x="48" y="72" width="64" height="14" rx="4" fill="#38BDF8"/>
+                <!-- Medical cross badge on hospital -->
+                <circle cx="80" cy="100" r="12" fill="#FF5E7E"/>
+                <path d="M80 93v14M73 100h14" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+                <!-- Glowing hospital windows -->
+                <rect x="57" y="120" width="11" height="12" rx="2" fill="#38BDF8"/>
+                <rect x="74" y="120" width="12" height="12" rx="2" fill="#38BDF8"/>
+                <rect x="92" y="120" width="11" height="12" rx="2" fill="#38BDF8"/>
+                <rect x="72" y="140" width="16" height="22" rx="3" fill="#1E3A8A"/>
+
+                <!-- Roof Signal Antenna + Pulsing Cyan Waves -->
+                <line x1="80" y1="72" x2="80" y2="54" stroke="#E2E8F0" stroke-width="3" stroke-linecap="round"/>
+                <circle class="kg-beacon" cx="80" cy="52" r="5.5" fill="#22D3EE"/>
+                <circle class="kg-wave" cx="80" cy="52" r="11"/>
+                <circle class="kg-wave w2" cx="80" cy="52" r="11"/>
+
+                <!-- Floating Orbiting Telemedicine Satellite -->
+                <g class="kg-float">
+                  <rect x="172" y="31" width="16" height="10" rx="3" fill="#F8FAFC"/>
+                  <rect x="157" y="33" width="12" height="6" rx="1.5" fill="#38BDF8"/>
+                  <rect x="191" y="33" width="12" height="6" rx="1.5" fill="#38BDF8"/>
+                  <circle cx="180" cy="36" r="2.2" fill="#FFB830"/>
+                </g>
+
+                <!-- Glowing Animated Signal Arcs (Hub -> Satellite -> Village Clinics) -->
+                <path class="kg-beam" d="M86,50 Q130,26 172,36"/>
+                <path class="kg-beam b2" d="M188,38 Q232,52 248,108"/>
+                <path class="kg-beam b3" d="M188,38 Q266,44 308,94"/>
+
+                <!-- Right: Village Clinic 1 (Mid Hill) -->
+                <g transform="translate(226,112)">
+                  <rect x="4" y="14" width="38" height="30" rx="4" fill="#FFFBEB"/>
+                  <polygon points="0,16 23,0 46,16" fill="#FF5E7E"/>
+                  <circle cx="23" cy="24" r="6" fill="#10B981"/>
+                  <path d="M23 20.5v7M19.5 24h7" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+                  <rect x="18" y="34" width="10" height="10" rx="1.5" fill="#F59E0B"/>
+                  <line x1="23" y1="0" x2="23" y2="-6" stroke="#E2E8F0" stroke-width="2"/>
+                  <circle class="kg-ping" cx="23" cy="-7" r="3" fill="#22D3EE"/>
+                </g>
+
+                <!-- Right: Village Clinic 2 (Far Hill) -->
+                <g transform="translate(286,98)">
+                  <rect x="4" y="14" width="42" height="32" rx="4" fill="#FFFBEB"/>
+                  <polygon points="0,16 25,0 50,16" fill="#FFB830"/>
+                  <circle cx="25" cy="24" r="6.5" fill="#10B981"/>
+                  <path d="M25 20.5v7M21.5 24h7" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+                  <rect x="9" y="33" width="8" height="8" rx="1.5" fill="#38BDF8"/>
+                  <rect x="33" y="33" width="8" height="8" rx="1.5" fill="#38BDF8"/>
+                  <line x1="25" y1="0" x2="25" y2="-6" stroke="#E2E8F0" stroke-width="2"/>
+                  <circle class="kg-ping p2" cx="25" cy="-7" r="3" fill="#22D3EE"/>
+                </g>
+
+                <!-- Cute flat-vector Kurzgesagt pine/round trees -->
+                <circle cx="198" cy="144" r="10" fill="#059669"/>
+                <rect x="196.5" y="150" width="3" height="10" fill="#064E3B"/>
+                <circle cx="342" cy="138" r="9" fill="#059669"/>
+                <rect x="340.5" y="144" width="3" height="9" fill="#064E3B"/>
+
+                <!-- Bold stat pill badge -->
+                <rect x="242" y="14" width="104" height="24" rx="12" fill="rgba(15,23,58,.72)" stroke="#22D3EE" stroke-width="1.2"/>
+                <text x="294" y="29.5" text-anchor="middle" class="kg-badge-txt">500M+ VISITS</text>
+              </svg>
+            </div>
+            <div class="case-meta"><span class="case-country">INDIA · eSANJEEVANI</span><span class="case-horizon">Fastest (6–18 mo)</span></div>
+            <h3>Hub-and-spoke telemedicine</h3>
+            <p class="case-fact"><b>500M+ consultations</b> across <b>142,000+ rural clinics</b> linked to 19,400 specialist hubs (MoHFW India).</p>
+            <p class="case-pk"><b>For Pakistan:</b> Connect regional BHUs and tehsil hospitals to existing specialists in Karachi, Lahore, and Islamabad for mental health, dermatology, and cardio/GI triage.</p>
+          </article>
+
+          <!-- CARD 2: THAILAND CPIRD — KURZGESAGT LOCAL STUDENT -> DHQ HOSPITAL -> STAYS LOCAL -->
+          <article class="case-card">
+            <div class="case-scene kg-scene" aria-hidden="true">
+              <svg viewBox="0 0 360 185" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="kgSky2" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#0B253A"/>
+                    <stop offset="65%" stop-color="#134663"/>
+                    <stop offset="100%" stop-color="#1B6A7E"/>
+                  </linearGradient>
+                  <radialGradient id="kgSun" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#FDE047" stop-opacity=".75"/>
+                    <stop offset="100%" stop-color="#FDE047" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+                <rect width="360" height="185" rx="16" fill="url(#kgSky2)"/>
+                <!-- Warm glowing sunrise halo -->
+                <circle cx="178" cy="112" r="78" fill="url(#kgSun)"/>
+                <circle cx="178" cy="112" r="28" fill="#FFB830" opacity=".9"/>
+                <circle class="kg-star" cx="44" cy="26" r="1.5"/>
+                <circle class="kg-star s2" cx="122" cy="22" r="1.4"/>
+                <circle class="kg-star s3" cx="256" cy="24" r="1.6"/>
+
+                <!-- Rolling geometric landscape -->
+                <path d="M0,140 Q100,118 185,134 T360,126 L360,185 L0,185 Z" fill="#0D6E6E"/>
+                <path d="M0,152 Q120,140 240,154 T360,146 L360,185 L0,185 Z" fill="#10B981"/>
+                <path d="M0,164 Q150,156 360,166 L360,185 L0,185 Z" fill="#34D399"/>
+
+                <!-- Curved glowing cycle arrows -->
+                <path class="kg-beam" d="M88,92 Q132,48 164,76"/>
+                <path class="kg-beam b2" d="M214,76 Q246,48 272,88"/>
+
+                <!-- Left: Cute Kurzgesagt Local Graduate Character -->
+                <g class="kg-bob" transform="translate(52,82)">
+                  <!-- Body (white doctor coat) -->
+                  <path d="M8,68 C8,46 42,46 42,68 Z" fill="#F8FAFC"/>
+                  <path d="M20,50 L25,62 L30,50" fill="none" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round"/>
+                  <!-- Round Kurzgesagt head -->
+                  <circle cx="25" cy="34" r="15" fill="#FDBA74"/>
+                  <!-- Cute minimal eyes -->
+                  <circle cx="20" cy="34" r="2" fill="#0F173A"/>
+                  <circle cx="30" cy="34" r="2" fill="#0F173A"/>
+                  <path d="M21 40 Q25 43 29 40" fill="none" stroke="#0F173A" stroke-width="1.8" stroke-linecap="round"/>
+                  <!-- Graduation Cap -->
+                  <polygon points="4,22 25,12 46,22 25,30" fill="#1E293B"/>
+                  <rect x="15" y="23" width="20" height="6" rx="2" fill="#334155"/>
+                  <line x1="42" y1="22" x2="42" y2="33" stroke="#FFB830" stroke-width="2.2" stroke-linecap="round"/>
+                  <circle cx="42" cy="34" r="2.5" fill="#FFB830"/>
+                </g>
+
+                <!-- Center: District Hospital (DHQ) -->
+                <g transform="translate(142,88)">
+                  <rect x="4" y="16" width="70" height="58" rx="6" fill="#F8FAFC"/>
+                  <rect x="0" y="12" width="78" height="10" rx="4" fill="#FF5E7E"/>
+                  <circle cx="39" cy="36" r="10" fill="#FF5E7E"/>
+                  <path d="M39 30v12M33 36h12" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+                  <rect x="13" y="52" width="11" height="10" rx="2" fill="#38BDF8"/>
+                  <rect x="54" y="52" width="11" height="10" rx="2" fill="#38BDF8"/>
+                  <rect x="31" y="52" width="16" height="22" rx="3" fill="#0F173A"/>
+                </g>
+                <!-- Floating mint heart above DHQ -->
+                <path class="kg-heart-beat" d="M181,66 C181,61 174,58 171,62 C168,58 161,61 161,66 C161,72 171,78 171,78 C171,78 181,72 181,66 Z" fill="#34D399" transform="translate(10,-8)"/>
+
+                <!-- Right: Kurzgesagt Mini Retention Bar Comparison Card -->
+                <g transform="translate(248,66)">
+                  <rect x="0" y="0" width="96" height="90" rx="14" fill="rgba(11,37,58,.82)" stroke="#34D399" stroke-width="1.4"/>
+                  <text x="48" y="18" text-anchor="middle" class="kg-mini-lbl">RURAL STAY</text>
+                  <!-- Normal track bar (18%) -->
+                  <rect x="20" y="45" width="18" height="25" rx="5" fill="#64748B"/>
+                  <text x="29" y="40" text-anchor="middle" class="kg-bar-val muted">18%</text>
+                  <text x="29" y="81" text-anchor="middle" class="kg-mini-sub">Urban</text>
+                  <!-- CPIRD local bar (29%) -->
+                  <rect class="kg-grow-y" x="56" y="29" width="18" height="41" rx="5" fill="#34D399"/>
+                  <text x="65" y="25" text-anchor="middle" class="kg-bar-val">29%</text>
+                  <text x="65" y="81" text-anchor="middle" class="kg-mini-sub">Local</text>
+                </g>
+
+                <!-- Floating stat pill -->
+                <rect x="16" y="14" width="124" height="24" rx="12" fill="rgba(11,37,58,.72)" stroke="#FFB830" stroke-width="1.2"/>
+                <text x="78" y="29.5" text-anchor="middle" class="kg-badge-txt">1.6× RETENTION</text>
+              </svg>
+            </div>
+            <div class="case-meta"><span class="case-country">THAILAND · CPIRD</span><span class="case-horizon">Long-term (5+ yr)</span></div>
+            <h3>Recruit rural students, train locally</h3>
+            <p class="case-fact"><b>29% rural retention vs. 18%</b> for urban-trained doctors, raising median rural stay from 3.4 to 4.2 years (WHO / MoPH).</p>
+            <p class="case-pk"><b>For Pakistan:</b> Reserve provincial medical seats for underserved districts, run clinical rotations in DHQ hospitals, and pair bonding with rural hardship stipends.</p>
+          </article>
+
+          <!-- CARD 3: BRAZIL MAIS MÉDICOS — KURZGESAGT MOBILE CLINIC VAN DRIVING TO TOWNS -->
+          <article class="case-card">
+            <div class="case-scene kg-scene" aria-hidden="true">
+              <svg viewBox="0 0 360 185" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="kgSky3" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#1E1145"/>
+                    <stop offset="60%" stop-color="#3B1D6E"/>
+                    <stop offset="100%" stop-color="#6B2D7B"/>
+                  </linearGradient>
+                  <linearGradient id="kgHeadlight" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#FDE047" stop-opacity=".65"/>
+                    <stop offset="100%" stop-color="#FDE047" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <rect width="360" height="185" rx="16" fill="url(#kgSky3)"/>
+                <!-- Crescent moon + twinkling stars -->
+                <circle cx="52" cy="36" r="14" fill="#FDE047"/>
+                <circle cx="58" cy="32" r="12" fill="#23144F"/>
+                <circle class="kg-star" cx="110" cy="24" r="1.5"/>
+                <circle class="kg-star s2" cx="176" cy="30" r="1.7"/>
+                <circle class="kg-star s3" cx="242" cy="20" r="1.4"/>
+                <circle class="kg-star" cx="332" cy="36" r="1.5"/>
+
+                <!-- Layered purple-magenta Kurzgesagt mountain silhouettes -->
+                <polygon points="0,145 55,86 118,145" fill="#4C247D"/>
+                <polygon points="82,145 162,74 248,145" fill="#5D2B8C"/>
+                <polygon points="205,145 288,82 360,145" fill="#4C247D"/>
+
+                <!-- Ground + Highway Road -->
+                <rect x="0" y="138" width="360" height="47" fill="#1F2937"/>
+                <rect x="0" y="134" width="360" height="8" fill="#10B981"/>
+                <line class="kg-road-dash" x1="0" y1="162" x2="360" y2="162" stroke="#FDE047" stroke-width="2.5" stroke-dasharray="14 14"/>
+
+                <!-- 3 District Clinics along the highway -->
+                <g transform="translate(24,96)">
+                  <rect x="0" y="12" width="34" height="28" rx="4" fill="#E0E7FF"/>
+                  <polygon points="-3,14 17,0 37,14" fill="#38BDF8"/>
+                  <rect x="11" y="24" width="12" height="16" rx="2" fill="#3B82F6"/>
+                  <circle class="kg-ping" cx="17" cy="18" r="3" fill="#34D399"/>
+                </g>
+                <g transform="translate(158,92)">
+                  <rect x="0" y="12" width="40" height="32" rx="4" fill="#FFFBEB"/>
+                  <polygon points="-3,14 20,0 43,14" fill="#FF5E7E"/>
+                  <circle cx="20" cy="23" r="6" fill="#FF5E7E"/>
+                  <path d="M20 19.5v7M16.5 23h7" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+                  <rect x="15" y="33" width="10" height="11" rx="1.5" fill="#F59E0B"/>
+                </g>
+                <g transform="translate(296,94)">
+                  <rect x="0" y="12" width="38" height="30" rx="4" fill="#FFFBEB"/>
+                  <polygon points="-3,14 19,0 41,14" fill="#FFB830"/>
+                  <circle cx="19" cy="22" r="5.5" fill="#10B981"/>
+                  <path d="M19 19v6M16 22h6" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+                  <rect x="14" y="32" width="10" height="10" rx="1.5" fill="#38BDF8"/>
+                  <circle class="kg-ping p2" cx="19" cy="-4" r="3.2" fill="#34D399"/>
+                </g>
+
+                <!-- Animated Kurzgesagt Mobile Medical Van driving across the highway! -->
+                <g class="kg-van">
+                  <!-- Glowing headlight beam -->
+                  <polygon points="74,149 124,138 124,164 74,157" fill="url(#kgHeadlight)"/>
+                  <!-- Van body -->
+                  <rect x="12" y="124" width="64" height="32" rx="8" fill="#F8FAFC"/>
+                  <!-- Blue roof siren -->
+                  <rect x="38" y="119" width="12" height="6" rx="3" fill="#38BDF8"/>
+                  <!-- Windshield -->
+                  <path d="M54,129 H68 Q73,129 73,134 V142 H54 Z" fill="#38BDF8"/>
+                  <!-- Coral medical cross on van side -->
+                  <circle cx="32" cy="140" r="9" fill="#FF5E7E"/>
+                  <path d="M32 135v10M27 140h10" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+                  <!-- Wheels -->
+                  <circle cx="26" cy="157" r="7" fill="#0F172A" stroke="#CBD5E1" stroke-width="2.5"/>
+                  <circle cx="62" cy="157" r="7" fill="#0F172A" stroke="#CBD5E1" stroke-width="2.5"/>
+                </g>
+
+                <!-- Floating stat pill -->
+                <rect x="216" y="14" width="130" height="24" rx="12" fill="rgba(30,17,69,.76)" stroke="#FF5E7E" stroke-width="1.2"/>
+                <text x="281" y="29.5" text-anchor="middle" class="kg-badge-txt">-35% SHORTAGES</text>
+              </svg>
+            </div>
+            <div class="case-meta"><span class="case-country">BRAZIL · MAIS MÉDICOS</span><span class="case-horizon">Medium (1–3 yr)</span></div>
+            <h3>Targeted 3-year district postings</h3>
+            <p class="case-fact">Deployed <b>18,000+ doctors to 4,000+ towns</b>, cutting severe shortage areas by <b>35%</b> (1,200 down to 777) and reaching 63M people.</p>
+            <p class="case-pk"><b>For Pakistan:</b> Fund 3-year specialist contracts and monthly rotating surgery/cardiology weeks in high-population districts like Rahim Yar Khan and Muzaffargarh.</p>
+          </article>
+        </div>
+
+        <article class="panel sim-panel">
+          <div class="panel-head">
+            <div>
+              <h3>Hypothetical Pakistan scenario: toggle the 3 interventions</h3>
+              <p>See which regional cities and specialty gaps each approach could target. Illustrative planning model only, not a measured forecast.</p>
+            </div>
+            <span class="sim-badge">HYPOTHETICAL MODEL</span>
+          </div>
+
+          <div class="sim-grid">
+            <div class="sim-controls">
+              <label class="sim-switch">
+                <input type="checkbox" id="simTele" checked>
+                <span class="sim-switch-box"></span>
+                <div>
+                  <strong>1. Hub-and-spoke telemedicine</strong>
+                  <small>Links regional clinics to the nearest hub for mental health, dermatology, nutrition, internal medicine, and cardio/GI triage.</small>
+                </div>
+              </label>
+
+              <label class="sim-switch">
+                <input type="checkbox" id="simRotate">
+                <span class="sim-switch-box"></span>
+                <div>
+                  <strong>2. Rotating district specialists</strong>
+                  <small>Monthly contracted clinics in districts above 1.5M people for surgery, orthopedics, urology, dental, and maternal/child care.</small>
+                </div>
+              </label>
+
+              <label class="sim-switch">
+                <input type="checkbox" id="simLocal">
+                <span class="sim-switch-box"></span>
+                <div>
+                  <strong>3. Rural medical seats + local training</strong>
+                  <small>Long-term local doctor pipeline covering remaining smaller towns and general specialties.</small>
+                </div>
+              </label>
+
+              <div class="sim-metrics">
+                <div class="sim-metric-box">
+                  <div class="sim-big-num" id="simAddressed">—</div>
+                  <div class="sim-big-lbl">of <span id="simTotalGaps">287</span> gaps targeted</div>
+                </div>
+                <div class="sim-metric-box muted-box">
+                  <div class="sim-big-num" id="simRemaining">—</div>
+                  <div class="sim-big-lbl">gaps still open</div>
+                </div>
+              </div>
+
+              <div class="sim-progress-wrap">
+                <div class="sim-progress-bar">
+                  <span class="sim-seg-done" id="simDoneSeg"></span>
+                  <span class="sim-seg-open" id="simOpenSeg"></span>
+                </div>
+                <div class="sim-progress-note" id="simSummaryNote">Toggle interventions above to compare reach.</div>
+              </div>
+            </div>
+
+            <div class="sim-map-wrap">
+              <div class="map-legend" style="margin-top:0;margin-bottom:6px">
+                <span><i class="legend-dot blue-dot"></i>Hub</span>
+                <span><i class="legend-dot mint-dot"></i>Connected in scenario</span>
+                <span><i class="legend-dot coral-dot"></i>Still has gaps</span>
+              </div>
+              <div id="simMap" class="sim-map" role="img" aria-label="Hypothetical hub-to-city coverage network across Pakistan"></div>
+            </div>
+          </div>
+        </article>
+
+        <footer class="page-footer">
+          <span>SymptoMap PK · Public data analysis by Data Detectives (Air University)</span>
+          <button class="footer-link" id="footerAbout">Sources &amp; limits</button>
+        </footer>
       </section>
 
       <section id="view-finder" class="view" aria-labelledby="finderTitle">
-        <div class="page-heading finder-heading"><div><div class="eyebrow">PUBLIC DIRECTORY · PATIENT VIEW</div><h1 id="finderTitle">Find a specialist<br>near your city.</h1><p class="intro">Filter public directory listings by city, specialty and listed fee. Confirm current details with the provider.</p></div><div class="find-illustration"><div class="illustration-ring ring-one"></div><div class="illustration-ring ring-two"></div><div class="illustration-cross">+</div></div></div>
-        <article class="panel finder-controls"><div class="finder-control-grid"><label class="field"><span>City</span><select id="doctorCity" class="select-control"><option value="All">All covered cities</option></select></label><label class="field"><span>Specialty</span><select id="doctorSpecialty" class="select-control"><option value="All">All specialties</option></select></label><label class="field"><span>Maximum listed fee</span><select id="doctorBudget" class="select-control"><option value="50000">Any listed fee</option><option value="1000">Up to PKR 1,000</option><option value="2000">Up to PKR 2,000</option><option value="3000">Up to PKR 3,000</option><option value="5000">Up to PKR 5,000</option><option value="10000">Up to PKR 10,000</option></select></label><label class="field"><span>Search provider</span><input id="doctorSearch" class="text-input" type="search" placeholder="Provider name"></label><label class="field"><span>Optional reference topic</span><input id="issueSearch" class="text-input" type="search" placeholder="Disease or symptom"></label></div><div class="finder-actions"><span class="finder-disclaimer">Reference search is educational and does not diagnose.</span><button class="clear-button" id="clearFilters">Clear filters</button></div></article>
-        <div class="result-header"><div><div class="eyebrow">DIRECTORY MATCHES</div><h2 id="resultsTitle">Listed providers</h2></div><span class="result-count" id="resultCount">— results</span></div><div id="doctorResults" class="doctor-grid"></div><div class="load-more hidden" id="loadMoreWrap"><span id="shownResultsNote"></span><button id="loadMore" class="load-more-button">Show more providers</button></div><div id="noResults" class="empty-state hidden"><div class="empty-icon">⌕</div><h3>No listing matches those filters.</h3><p>Try another city, specialty, or fee range.</p></div>
-        <div class="availability-note"><span>i</span><div><b>Confirm before you travel</b><p>The snapshot has city and directory links, but it does not include clinic street addresses, verified appointment times, live availability or booking status. Use the original listing to confirm.</p></div></div>
-        <footer class="page-footer"><span>Public-source directory listing · not an endorsement</span><button class="footer-link" id="finderAbout">About this data</button></footer>
+        <div class="page-heading finder-heading">
+          <div>
+            <div class="eyebrow">PUBLIC DIRECTORY · SEARCH</div>
+            <h1 id="finderTitle">Find a listed specialist<br>by city and fee.</h1>
+            <p class="intro">Filter Oladoc listings by city, specialty, and consultation fee. Confirm clinic address and hours on the linked listing before visiting.</p>
+          </div>
+          <div class="find-illustration"><div class="illustration-ring ring-one"></div><div class="illustration-ring ring-two"></div><div class="illustration-cross">+</div></div>
+        </div>
+
+        <article class="panel finder-controls">
+          <div class="finder-control-grid">
+            <label class="field"><span>City</span><select id="doctorCity" class="select-control"><option value="All">All 38 cities</option></select></label>
+            <label class="field"><span>Specialty</span><select id="doctorSpecialty" class="select-control"><option value="All">All specialties</option></select></label>
+            <label class="field"><span>Maximum fee</span><select id="doctorBudget" class="select-control"><option value="50000">Any fee</option><option value="1000">Up to PKR 1,000</option><option value="2000">Up to PKR 2,000</option><option value="3000">Up to PKR 3,000</option><option value="5000">Up to PKR 5,000</option><option value="10000">Up to PKR 10,000</option></select></label>
+            <label class="field"><span>Doctor or hospital</span><input id="doctorSearch" class="text-input" type="search" placeholder="Name or clinic"></label>
+            <label class="field"><span>Symptom or condition</span><input id="issueSearch" class="text-input" type="search" placeholder="e.g. chest pain, asthma"></label>
+          </div>
+          <div class="finder-actions">
+            <span class="finder-disclaimer">Reference matches are for learning only and do not provide medical advice.</span>
+            <button class="clear-button" id="clearFilters">Reset filters</button>
+          </div>
+        </article>
+
+        <div class="result-header">
+          <div><div class="eyebrow">MATCHING LISTINGS</div><h2 id="resultsTitle">Listed doctors</h2></div>
+          <span class="result-count" id="resultCount">— results</span>
+        </div>
+        <div id="doctorResults" class="doctor-grid"></div>
+        <div class="load-more hidden" id="loadMoreWrap"><span id="shownResultsNote"></span><button id="loadMore" class="load-more-button">Show more listings</button></div>
+        <div id="noResults" class="empty-state hidden"><div class="empty-icon">⌕</div><h3>No listings match those filters.</h3><p>Try widening the fee cap or choosing another city.</p></div>
+        <div class="availability-note"><span>i</span><div><b>Verify details on the original page</b><p>This snapshot includes city, hospital name, fee range, and listing URL. Street addresses and live appointment slots are only on the linked Oladoc page.</p></div></div>
+        <footer class="page-footer"><span>Oladoc public directory snapshot</span><button class="footer-link" id="finderAbout">Sources &amp; limits</button></footer>
       </section>
     </main>
   </div>
 
-  <nav class="mobile-nav" aria-label="Mobile navigation"><button class="active" data-view="overview"><span>▦</span>Gaps</button><button data-view="finder"><span>⌕</span>Find care</button><button id="mobileTheme"><span>◐</span>Theme</button></nav>
-  <div class="scrim hidden" id="dialogScrim" role="presentation"><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><div class="dialog-head"><div><div class="eyebrow">SymptoMap PK</div><h2 id="dialogTitle">About this dashboard</h2></div><button class="dialog-close" id="dialogClose" aria-label="Close dialog">×</button></div><div id="dialogBody" class="dialog-body"></div></section></div>
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <button class="active" data-view="overview"><span>▦</span>Gaps</button>
+    <button data-view="finder"><span>⌕</span>Find care</button>
+    <button id="mobileTheme"><span>◐</span>Theme</button>
+  </nav>
+
+  <div class="scrim hidden" id="dialogScrim" role="presentation">
+    <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
+      <div class="dialog-head">
+        <div><div class="eyebrow">SymptoMap PK</div><h2 id="dialogTitle">Sources &amp; limits</h2></div>
+        <button class="dialog-close" id="dialogClose" aria-label="Close dialog">×</button>
+      </div>
+      <div id="dialogBody" class="dialog-body"></div>
+    </section>
+  </div>
+
   <div id="toast" class="toast" aria-live="polite"></div>
   <script src="/app.js"></script>
 </body>
 </html>
-
-

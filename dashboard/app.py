@@ -14,6 +14,30 @@ def read_table(name):
     with path.open(encoding="utf-8-sig", newline="") as source:
         return list(csv.DictReader(source))
 
+from collections import defaultdict
+
+def build_symptom_companions():
+    """Compute top-5 co-occurring companion symptoms for every symptom from disease-symptom pairs."""
+    pairs = read_table("fact_disease_symptoms")
+    by_disease = defaultdict(set)
+    for r in pairs:
+        d = (r.get("disease") or "").strip().lower()
+        s = (r.get("symptom") or "").strip().lower()
+        if d and s:
+            by_disease[d].add(s)
+    counts = defaultdict(lambda: defaultdict(int))
+    for syms in by_disease.values():
+        slist = sorted(syms)
+        for i, a in enumerate(slist):
+            for b in slist[i + 1:]:
+                counts[a][b] += 1
+                counts[b][a] += 1
+    out = {}
+    for s, nbrs in counts.items():
+        top = sorted(nbrs.items(), key=lambda kv: (-kv[1], kv[0]))[:5]
+        out[s] = [{"symptom": k, "shared_diseases": v} for k, v in top]
+    return out
+
 # Load the public snapshot once when the local app starts.
 PAYLOAD = {
     "cities": read_table("dim_cities"),
@@ -24,6 +48,9 @@ PAYLOAD = {
     "rules": read_table("fact_association_rules"),
     "clusters": read_table("dim_clusters"),
     "diseases": read_table("dim_diseases"),
+    "cooccurrence": read_table("fact_symptom_cooccurrence"),
+    "symptoms": read_table("dim_symptoms"),
+    "symptom_companions": build_symptom_companions(),
 }
 
 class DashboardHandler(BaseHTTPRequestHandler):
@@ -40,6 +67,8 @@ class DashboardHandler(BaseHTTPRequestHandler):
         if route == "/api/data":
             body = json.dumps(PAYLOAD, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
             return self.send_bytes(body, "application/json; charset=utf-8")
+        if route == "/favicon.ico":
+            return self.send_bytes(b"", "image/x-icon", 204)
         files = {"/": ("index.html", "text/html; charset=utf-8"),
                  "/styles.css": ("styles.css", "text/css; charset=utf-8"),
                  "/app.js": ("app.js", "text/javascript; charset=utf-8")}

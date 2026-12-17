@@ -1,5 +1,5 @@
-﻿city,province,pbs_district,population_2023,mapping_note
-Karachi,Sindh,Karachi Division (6-district sum),18314430.0,Sum of six Karachi district populations; directory city listing is not district-disaggregated
+city,province,pbs_district,population_2023,mapping_note
+Karachi,Sindh,Karachi Division (7-district sum),20382881.0,Sum of all seven Karachi Division districts (including Keamari); directory city listing is not district-disaggregated
 Lahore,Punjab,Lahore District,13004135.0,Exact city-name to district-name match; district population proxy
 Islamabad,ICT,Islamabad District,2363863.0,Exact city-name to district-name match; district population proxy
 Rawalpindi,Punjab,Rawalpindi District,6118911.0,Exact city-name to district-name match; district population proxy

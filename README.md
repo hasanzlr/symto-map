@@ -6,7 +6,7 @@ This repository contains the Python dashboard, its data tables, and the stakehol
 
 ## Contents
 
-- [`dashboard/`](dashboard/) — local Python dashboard, presentation page, and CSV data
+- [`dashboard/`](dashboard/) — local Python dashboard, presentation page, Roman Urdu script (`PRESENTATION_SCRIPT_ROMAN_URDU.md`), and CSV data
 - [`SymptoMap_PK_Stakeholder_Presentation.pptx`](SymptoMap_PK_Stakeholder_Presentation.pptx) — seven-slide PowerPoint story
 
 ## Run the dashboard
@@ -24,7 +24,7 @@ Or double-click `Run Dashboard.bat` on Windows. The app opens at `http://127.0.0
 The dashboard uses the provided Power BI model tables, public provider directory listings, disease and symptom reference material, and PBS 2023 Census Table 1. See [`dashboard/README.md`](dashboard/README.md) for sources and the city-to-district crosswalk.
 
 - Directory counts describe a public listing snapshot, not the complete licensed workforce or confirmed appointment availability.
-- PBS population figures are district context matched to city listings; they are not exact city populations or per-capita access rates. Karachi is shown as a six-district aggregate.
+- PBS population figures are district context matched to city listings; they are not exact city populations. Karachi is shown as a seven-district aggregate (including Keamari).
 - Symptom patterns describe how symptoms appear together in reference material. They are not patient prevalence, diagnoses, or medical advice.
 - Suggested rotating clinics, referral support, or telehealth are options to evaluate; this dataset does not measure their impact.
 
