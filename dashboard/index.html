@@ -17,9 +17,9 @@
       <button class="nav-item active" data-view="overview"><span class="nav-icon">▦</span><span>Healthcare gaps</span></button>
       <button class="nav-item" data-view="finder"><span class="nav-icon">⌕</span><span>Find a specialist</span></button>
       <div class="sidebar-spacer"></div>
-      <div class="source-card"><span class="live-dot"></span><span>Public data snapshot</span><small>38 cities · 1,248 conditions</small></div>
+      <div class="source-card"><span class="live-dot"></span><span>2023–2026 public data</span><small>38 cities · OSM, BOS, PBS, Oladoc</small></div>
       <button class="theme-switch" id="themeToggle" aria-label="Switch theme"><span id="themeIcon">◐</span><span id="themeLabel">Dark mode</span></button>
-      <div class="sidebar-foot">Oladoc, PBS 2023 Census,<br>Wikidata, NHS, MedlinePlus</div>
+      <div class="sidebar-foot">HOT OSM (Dec 2026), PBS 2023,<br>BOS Punjab, Oladoc, NHS</div>
     </aside>
 
     <main class="main-area">
@@ -246,10 +246,10 @@
           </article>
         </div>
 
-        <!-- SECTION 04: POPULATION CONTEXT -->
+        <!-- SECTION 04: PUBLIC INFRASTRUCTURE & POPULATION CONTEXT (2023-2026) -->
         <div class="section-heading census-heading">
-          <div><div class="eyebrow">04 · DISTRICT POPULATION (PBS 2023 CENSUS)</div><h2>Large districts still have very few listed doctors.</h2></div>
-          <div class="section-note">PBS 2023 district population<br>paired with Oladoc city listings</div>
+          <div><div class="eyebrow">04 · PUBLIC INFRASTRUCTURE &amp; POPULATION (2023–2026)</div><h2>Mapped facilities and government hospital beds thin out outside major hubs.</h2></div>
+          <div class="section-note">HOT OSM Health Facilities (Dec 2026)<br>+ BOS Punjab Govt Beds + PBS 2023</div>
         </div>
 
         <div class="spotlight-grid" id="censusSpotlight"></div>
@@ -257,17 +257,17 @@
         <article class="panel census-panel">
           <div class="panel-head">
             <div>
-              <h3>Listed doctors per 100,000 district residents</h3>
-              <p>Comparing major hubs with Pakistan's largest underserved districts (exact district-name matches only).</p>
+              <h3 id="infraChartTitle">Mapped hospitals &amp; clinics per 100,000 residents (Dec 2026)</h3>
+              <p id="infraChartSub">All 38 covered districts using HOT OpenStreetMap (Dec 2026, excluding pharmacies) and PBS 2023 Census population.</p>
             </div>
-            <div class="map-legend" style="margin-top:0">
-              <span><i class="legend-dot blue-dot"></i>Major hub</span>
-              <span><i class="legend-dot coral-dot"></i>Large regional district</span>
+            <div class="infra-tabs" role="tablist" aria-label="Choose infrastructure metric">
+              <button class="infra-tab active" data-infra="osm" role="tab" aria-selected="true">Mapped Facilities (2026)</button>
+              <button class="infra-tab" data-infra="beds" role="tab" aria-selected="false">Govt Hospital Beds (Punjab)</button>
             </div>
           </div>
           <div id="perCapitaBars" class="per-capita-bars"></div>
           <div class="table-foot">
-            <span>Oladoc listings divided by PBS 2023 district population (directory density, not total licensed doctors).</span>
+            <span id="infraFootNote">Measured from HOT OSM (Dec 2026) &amp; BOS Punjab official records — NOT private Oladoc listings.</span>
             <div class="table-foot-actions">
               <button class="text-action" id="openCityTable">View all 38 cities <span>↗</span></button>
               <button class="text-action" id="openDistricts">All 132 PBS districts <span>↗</span></button>
@@ -397,7 +397,7 @@
             <div class="case-meta"><span class="case-country">INDIA · eSANJEEVANI</span><span class="case-horizon">Fastest (6–18 mo)</span></div>
             <h3>Hub-and-spoke telemedicine</h3>
             <p class="case-fact"><b>500M+ consultations</b> across <b>142,000+ rural clinics</b> linked to 19,400 specialist hubs (MoHFW India).</p>
-            <p class="case-pk"><b>For Pakistan:</b> Connect regional BHUs and tehsil hospitals to existing specialists in Karachi, Lahore, and Islamabad for mental health, dermatology, and cardio/GI triage.</p>
+            <p class="case-pk"><b>Pakistan prototype:</b> We used Dec 2026 Oladoc online listings in <b>Find a specialist</b> to simulate how an online referral directory links underserved residents to hub specialists.</p>
           </article>
 
           <!-- CARD 2: THAILAND CPIRD — KURZGESAGT LOCAL STUDENT -> DHQ HOSPITAL -> STAYS LOCAL -->
@@ -631,6 +631,9 @@
                 </div>
                 <div class="sim-progress-note" id="simSummaryNote">Toggle interventions above to compare reach.</div>
               </div>
+              <div style="margin-top:6px">
+                <button class="primary-button" id="simTryPrototype">Try the Online Specialist Prototype (Oladoc) →</button>
+              </div>
             </div>
 
             <div class="sim-map-wrap">
@@ -653,9 +656,9 @@
       <section id="view-finder" class="view" aria-labelledby="finderTitle">
         <div class="page-heading finder-heading">
           <div>
-            <div class="eyebrow">PUBLIC DIRECTORY · SEARCH</div>
-            <h1 id="finderTitle">Find a listed specialist<br>by city and fee.</h1>
-            <p class="intro">Filter Oladoc listings by city, specialty, and consultation fee. Confirm clinic address and hours on the linked listing before visiting.</p>
+            <div class="eyebrow">ONLINE REFERRAL PROTOTYPE · eSANJEEVANI MODEL (OLADOC DEC 2026)</div>
+            <h1 id="finderTitle">Find an online-listed<br>specialist by city &amp; fee.</h1>
+            <p class="intro">Simulates how an eSanjeevani-style referral directory connects patients to hub specialists using Dec 2026 Oladoc listings. Missing fees (6.9%) display the specialty median estimate.</p>
           </div>
           <div class="find-illustration"><div class="illustration-ring ring-one"></div><div class="illustration-ring ring-two"></div><div class="illustration-cross">+</div></div>
         </div>

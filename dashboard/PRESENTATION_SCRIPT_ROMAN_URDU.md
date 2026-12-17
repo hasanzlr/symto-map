@@ -46,10 +46,14 @@ Keep it light and conversational. Let the dashboard visuals carry the details �
   >
   > "Same pattern **Stomach & Digestive** mein hai — **17 cities mein Gastroenterologist missing** hai."
 
-- **`[Scroll to Section 04 · PBS 2023 Census]`**
-  > "Ab aakhri sawal tha: kya in chhotay shehron ki aabadi waqai kam hai? Hum ne **PBS 2023 Census** add kiya, aur picture aur clear ho gayi. **Rahim Yar Khan district ki population 5.56 million hai, aur online listed doctors sirf 69**. **Muzaffargarh 5 million hai, doctors sirf 34**."
+- **`[Scroll to Section 04 · Public Infrastructure & PBS 2023 Census]`**
+  > "Ab ek important baat: Oladoc private online listings hain — to population ke against fair comparison ke liye hum ne **Dec 2026 HOT OpenStreetMap mapped hospitals & clinics** aur **official Bureau of Statistics Punjab ke Government Hospital Beds** ko **PBS 2023 Census** ke saath match kiya."
   >
-  > "Neeche simple bar chart dekhein: Islamabad mein har 1 lakh logon pe **214** listed doctors hain, jabke Rahim Yar Khan aur Muzaffargarh mein **sirf 1 ke qareeb**. Ab **Saad** batayega ke doosre countries ne is problem ko kaise solve kiya aur humara tool patients ki kaise madad kar sakta hai."
+  > "Yahan clear gap dikhta hai: **Karachi** mein har 1 lakh logon pe **9.2 mapped facilities** aur **Islamabad** mein **5.0** hain, jabke **Muzaffargarh (5M pop)** aur **Rahim Yar Khan (5.56M pop)** mein **0.25 ke qareeb**."
+  >
+  > **`[Click 'Govt Hospital Beds (Punjab)' tab]`**
+  >
+  > "Aur official government data mein bhi yehi story hai: **Lahore mein 123.5 govt hospital beds per 100k** hain, jabke us ke bilkul saath **Kasur mein sirf 11.7** aur **Muzaffargarh mein 13.0** — yani **10 times ka official government gap**. Ab **Saad** batayega ke doosre countries ne is ko kaise solve kiya aur hum ne is ka online prototype kaise banaya."
 
 ---
 
@@ -70,10 +74,10 @@ Keep it light and conversational. Let the dashboard visuals carry the details �
   >
   > "Abhi **287 gaps open** hain. Dekhein agar sirf **Telemedicine** on karein..." **`[Toggle 1 ON — pause 2 sec for arcs]`** "...to hubs se nearest regional cities connect hona shuru ho jaati hain. Ab **Rotating Specialists** on karein..." **`[Toggle 2 ON]`** "...aur long-term **Local Training Pipeline** add karein..." **`[Toggle 3 ON]`** "...to gradually saare regional gaps target ho sakte hain."
 
-- **`[Click 'Find a specialist' in sidebar]`**
-  > "Lastly, aam user ke liye hum ne simple **Find a specialist** view banaya hai jahan koi bhi apni city, specialty aur fee budget filter karke direct verified Oladoc listing khol sakta hai."
+- **`[Click 'Try the Online Specialist Prototype (Oladoc) →']`**
+  > "Lastly, India ke **eSanjeevani** model se inspire ho kar hum ne **Oladoc ke Dec 2026 online listings** ko use karke ek working **Online Specialist Prototype** banaya hai. Underserved shehron ke residents yahan specialty aur budget filter karke available hub specialists dekh sakte hain — aur jahan private fee missing thi (6.9%), wahan hum ne transparently **specialty median estimate** show kiya hai (government hospitals par nahi, sirf missing private profiles par)."
   >
-  > **`[Pick a city + PKR 2,000 fee cap, show cards]`**
+  > **`[Set PKR 2,000 fee cap, show cards + Est. median badge]`**
   >
   > "Thank you everyone — koi bhi question ho to hum ready hain."
 
@@ -81,5 +85,5 @@ Keep it light and conversational. Let the dashboard visuals carry the details �
 
 ## 3-Line Q&A Cheat Sheet (Sirf agar instructor pooche)
 - **"Data mining kahan gayi?"** → *"Hum ne backend mein FP-Growth association rules aur Ward hierarchical clustering (16 groups) run ki hai — aap upar **'All 16 symptom groups'** button pe click karke poora breakdown dekh sakte hain. Main screen sirf audience ke liye simple rakhi hai."*
-- **"Kya Rahim Yar Khan mein waqai sirf 69 doctors hain?"** → *"Nahi sir, yeh sirf Oladoc ke publicly listed doctors hain, government DHQ/BHU doctors is mein shamil nahi. Population pooray district ki hai (PBS 2023) — yeh online discoverable specialist gap show karta hai."*
-- **"Lahore mein 0 dentists kyun dikh raha hai?"** → *"Woh Oladoc ka ek source scrape anomaly tha jo hum ne audit mein flag kiya aur matrix ke note mein transparently mention kar diya hai."*
+- **"Kya aap ne sirf private Oladoc data se per-capita gap nikala?"** → *"Nahi sir — Section 04 mein hum ne specially **HOT OSM Dec 2026 mapped hospitals/clinics** aur **official BOS Punjab Government Hospital Beds** use kiye hain taake population comparison factually accurate ho. Oladoc ko hum ne online specialist discovery aur eSanjeevani-style referral prototype ke liye use kiya hai."*
+- **"Missing fees ka kya kiya?"** → *"Oladoc ke 6.9% missing-fee doctors par hum ne specialty ka **median** impute karke transparently `Est.` label diya hai — mean nahi, taake high-fee outliers skew na karein, aur govt hospitals par private fee kabhi impute nahi ki."*

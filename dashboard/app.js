@@ -8,8 +8,58 @@ let selectedGapCity = "All";
 let selectedMapCity = null;
 let activeStory = "heart";
 let activeSymptom = "chest pain";
+let activeInfra = "osm";
+let specialtyMedianFee = new Map();
 let toastTimer;
 let shownDoctorCount = 12;
+
+// Compact fallback for city_public_facilities.csv: [osm_facilities, osm_hospitals, bos_govt_hospitals, bos_govt_beds, is_exact_district]
+const PUBLIC_FAC_FALLBACK = {
+  "karachi":[1877,893,null,null,1],"lahore":[372,239,49,16064,1],"islamabad":[119,82,null,null,1],
+  "rawalpindi":[149,107,16,3341,1],"faisalabad":[141,104,19,4285,1],"multan":[63,53,18,3063,1],
+  "peshawar":[100,64,null,null,1],"hyderabad":[74,62,null,null,1],"quetta":[29,22,null,null,1],
+  "gujranwala":[49,39,11,952,1],"bahawalpur":[36,22,12,2333,1],"sargodha":[14,8,16,1287,1],
+  "sialkot":[36,28,9,841,1],"gujrat":[71,54,14,535,1],"sahiwal":[10,5,7,955,1],
+  "mardan":[20,12,null,null,1],"abbottabad":[16,12,null,null,1],"rahim-yar-khan":[15,11,6,1193,1],
+  "jhelum":[19,16,6,420,1],"okara":[9,7,6,549,1],"kasur":[12,5,7,478,1],
+  "dera-ghazi-khan":[12,10,7,1133,1],"toba-tek-singh":[9,7,7,652,1],"chakwal":[11,6,6,390,1],
+  "wah-cantt":[149,107,16,3341,0],"nowshera":[8,7,null,null,1],"muzaffargarh":[12,11,6,653,1],
+  "jhang":[4,3,8,606,1],"haripur":[13,12,null,null,1],"khanewal":[16,6,6,473,1],
+  "mandi-bahauddin":[20,14,7,429,1],"hafizabad":[6,6,3,197,1],"swabi":[7,6,null,null,1],
+  "bahawalnagar":[8,7,6,643,1],"ferozewala":[32,25,10,1142,0],"gojra":[9,7,7,652,0],
+  "mansehra":[8,6,null,null,1],"ali-pur":[12,11,6,653,0]
+};
+
+function getPublicFacility(citySlug) {
+  const row = (data?.public_facilities || []).find(r => r.city === citySlug);
+  if (row) {
+    return {
+      osmFacilities: Number(row.osm_facilities || 0),
+      osmHospitals: Number(row.osm_hospitals || 0),
+      govtHospitals: row.bos_govt_hospitals !== "" ? Number(row.bos_govt_hospitals) : null,
+      govtBeds: row.bos_govt_beds !== "" ? Number(row.bos_govt_beds) : null,
+      isExact: Number(row.is_exact_district || 0) === 1
+    };
+  }
+  const fb = PUBLIC_FAC_FALLBACK[citySlug];
+  if (!fb) return { osmFacilities: 0, osmHospitals: 0, govtHospitals: null, govtBeds: null, isExact: false };
+  return { osmFacilities: fb[0], osmHospitals: fb[1], govtHospitals: fb[2], govtBeds: fb[3], isExact: fb[4] === 1 };
+}
+
+function buildSpecialtyMedians() {
+  const buckets = new Map();
+  for (const d of (data?.doctors || [])) {
+    const fee = Number(d.fee_mid_pkr);
+    if (!fee || fee <= 0) continue;
+    if (!buckets.has(d.specialty)) buckets.set(d.specialty, []);
+    buckets.get(d.specialty).push(fee);
+  }
+  specialtyMedianFee = new Map();
+  for (const [spec, arr] of buckets.entries()) {
+    arr.sort((a, b) => a - b);
+    specialtyMedianFee.set(spec, Math.round(arr[Math.floor(arr.length / 2)]));
+  }
+}
 
 const fmt = n => Number(n || 0).toLocaleString("en-US");
 const number = (r, k) => Number(r?.[k] || 0);
@@ -569,94 +619,128 @@ function paintCompanionBars() {
 
 function paintCensusSpotlight(cities) {
   const censusByCity = new Map(data.census.map(c => [norm(c.city), c]));
-  // Ensure Karachi includes all 7 PBS 2023 districts (including Keamari = 20,382,881) even if an older server instance is cached
   const khi = censusByCity.get("karachi");
   if (khi && Number(khi.population_2023) < 19000000) {
     censusByCity.set("karachi", { ...khi, population_2023: "20382881", pbs_district: "Karachi Division (7-district sum)" });
   }
-  const exactOnly = cities
-    .filter(c => !isHub(c))
-    .map(c => ({ city: c, ctx: censusByCity.get(norm(c.city_display)) || censusByCity.get(norm(c.city)) }))
-    .filter(x => x.ctx && Number(x.ctx.population_2023) > 0 && /exact/i.test(x.ctx.mapping_note || "") && number(x.city, "total_listed_doctors") < 120)
-    .sort((a, b) => Number(b.ctx.population_2023) - Number(a.ctx.population_2023));
 
-  const fallback = exactOnly.length >= 3 ? exactOnly : cities
+  const candidates = cities
     .filter(c => !isHub(c))
-    .map(c => ({ city: c, ctx: censusByCity.get(norm(c.city_display)) || censusByCity.get(norm(c.city)) }))
-    .filter(x => x.ctx && Number(x.ctx.population_2023) > 0)
-    .sort((a, b) => Number(b.ctx.population_2023) - Number(a.ctx.population_2023));
+    .map(c => {
+      const ctx = censusByCity.get(norm(c.city_display)) || censusByCity.get(norm(c.city));
+      const fac = getPublicFacility(c.city);
+      if (!ctx || !Number(ctx.population_2023) || !fac.isExact) return null;
+      const pop = Number(ctx.population_2023);
+      return { city: c, ctx, fac, pop, osmPer100k: fac.osmFacilities / (pop / 100000), bedsPer100k: fac.govtBeds ? fac.govtBeds / (pop / 100000) : null };
+    })
+    .filter(Boolean);
 
-  const top3 = fallback.slice(0, 3);
-  $("#censusSpotlight").innerHTML = top3.map(({ city: c, ctx }) => {
-    const popM = (Number(ctx.population_2023) / 1e6).toFixed(2);
-    const per100k = (number(c, "total_listed_doctors") / (Number(ctx.population_2023) / 100000)).toFixed(1);
+  // Pick 3 largest districts with thin mapped infrastructure (pop >= 3M first)
+  const big = candidates.filter(x => x.pop >= 3000000 && x.fac.osmFacilities <= 20).sort((a, b) => a.osmPer100k - b.osmPer100k);
+  const top3 = (big.length >= 3 ? big : candidates.sort((a, b) => a.osmPer100k - b.osmPer100k)).slice(0, 3);
+
+  $("#censusSpotlight").innerHTML = top3.map(({ city: c, fac, pop, bedsPer100k }) => {
+    const popM = (pop / 1e6).toFixed(2);
+    const govtLine = fac.govtBeds
+      ? `${fmt(fac.govtHospitals)} govt hospitals · ${fmt(fac.govtBeds)} govt beds (${bedsPer100k.toFixed(1)} per 100k)`
+      : `${fmt(fac.osmHospitals)} mapped hospitals · ${fmt(fac.osmFacilities)} total facilities (Dec 2026 OSM)`;
     return `<article class="spotlight-card"><div class="spotlight-head"><strong>${esc(c.city_display)}</strong><span>${esc(c.province)}</span></div>` +
-      `<div class="spotlight-nums"><span class="spotlight-pop">${popM}M people</span><span class="spotlight-docs">${fmt(c.total_listed_doctors)} doctors</span></div>` +
-      `<div class="spotlight-sub">${per100k} listed doctors per 100k residents · ${fmt(c.missing_common_specialties)} common specialties missing</div></article>`;
+      `<div class="spotlight-nums"><span class="spotlight-pop">${popM}M people</span><span class="spotlight-docs">${fmt(fac.osmFacilities)} mapped facilities</span></div>` +
+      `<div class="spotlight-sub">${govtLine}</div></article>`;
   }).join("");
 }
 
 function paintCensus(cities) {
   const host = $("#perCapitaBars");
   if (!host) return;
+  $$(".infra-tab").forEach(b => {
+    const on = b.dataset.infra === activeInfra;
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-selected", on ? "true" : "false");
+  });
+
   const censusByCity = new Map(data.census.map(c => [norm(c.city), c]));
-  // Ensure Karachi includes all 7 PBS 2023 districts (including Keamari = 20,382,881) even if an older server instance is cached
   const khi = censusByCity.get("karachi");
   if (khi && Number(khi.population_2023) < 19000000) {
     censusByCity.set("karachi", { ...khi, population_2023: "20382881", pbs_district: "Karachi Division (7-district sum)" });
   }
+
   const matched = cities
     .map(c => {
       const ctx = censusByCity.get(norm(c.city_display)) || censusByCity.get(norm(c.city));
-      if (!ctx || !Number(ctx.population_2023)) return null;
-      const isExactOrKarachi = /exact|karachi/i.test(ctx.mapping_note || "");
-      if (!isExactOrKarachi) return null;
+      const fac = getPublicFacility(c.city);
+      if (!ctx || !Number(ctx.population_2023) || !fac.isExact) return null;
       const pop = Number(ctx.population_2023);
-      const docs = number(c, "total_listed_doctors");
-      return { city: c, ctx, pop, docs, per100k: docs / (pop / 100000) };
+      return {
+        city: c,
+        ctx,
+        fac,
+        pop,
+        osmPer100k: fac.osmFacilities / (pop / 100000),
+        bedsPer100k: fac.govtBeds != null ? fac.govtBeds / (pop / 100000) : null
+      };
     })
     .filter(Boolean);
 
-  const hubs = matched.filter(x => isHub(x.city)).sort((a, b) => b.per100k - a.per100k).slice(0, 3);
-  const bigRegional = matched
-    .filter(x => !isHub(x.city) && x.pop >= 2000000)
-    .sort((a, b) => a.per100k - b.per100k)
-    .slice(0, 5);
-  const regList = bigRegional.length ? bigRegional : matched.filter(x => !isHub(x.city)).sort((a, b) => a.per100k - b.per100k).slice(0, 5);
+  if (activeInfra === "beds") {
+    $("#infraChartTitle").textContent = "Official government hospital beds per 100,000 residents (BOS Punjab)";
+    $("#infraChartSub").textContent = "Punjab official government hospital bed capacity compared with PBS 2023 district population (exact district matches).";
+    $("#infraFootNote").textContent = "Source: Bureau of Statistics Punjab (official govt hospitals & beds) ÷ PBS 2023 Census.";
 
-  const combined = [...hubs, ...regList];
-  const maxRate = Math.max(...combined.map(x => x.per100k), 1);
+    const withBeds = matched.filter(x => x.bedsPer100k != null);
+    const hubs = withBeds.filter(x => isHub(x.city)).sort((a, b) => b.bedsPer100k - a.bedsPer100k).slice(0, 3);
+    const bigReg = withBeds.filter(x => !isHub(x.city) && x.pop >= 2500000).sort((a, b) => a.bedsPer100k - b.bedsPer100k).slice(0, 5);
+    const regList = bigReg.length ? bigReg : withBeds.filter(x => !isHub(x.city)).sort((a, b) => a.bedsPer100k - b.bedsPer100k).slice(0, 5);
+    const maxRate = Math.max(...[...hubs, ...regList].map(x => x.bedsPer100k), 1);
 
-  const renderRow = (x, idx, cls) => {
-    const w = Math.max(1.8, (x.per100k / maxRate) * 100);
-    const popM = (x.pop / 1e6).toFixed(2);
-    return `<div class="pc-row"><div class="pc-city"><strong>${esc(x.city.city_display)}</strong><small>${popM}M residents · ${fmt(x.docs)} doctors</small></div>` +
-      `<div class="pc-track"><span class="pc-fill ${cls}" style="width:${w.toFixed(1)}%;--bd:${idx * 55}ms"></span></div>` +
-      `<div class="pc-val">${x.per100k >= 10 ? Math.round(x.per100k) : x.per100k.toFixed(1)} <small>per 100k people</small></div></div>`;
-  };
-
-  let html = hubs.map((x, i) => renderRow(x, i, "hub")).join("");
-  if (hubs.length && regList.length) {
-    html += `<div class="pc-divider">LARGEST UNDERSERVED DISTRICTS (2M+ RESIDENTS)</div>`;
+    const rowHtml = (x, idx, cls) => {
+      const w = Math.max(2.5, (x.bedsPer100k / maxRate) * 100);
+      return `<div class="pc-row"><div class="pc-city"><strong>${esc(x.city.city_display)}</strong><small>${(x.pop / 1e6).toFixed(2)}M pop · ${fmt(x.fac.govtHospitals)} govt hospitals · ${fmt(x.fac.govtBeds)} beds</small></div>` +
+        `<div class="pc-track"><span class="pc-fill ${cls}" style="width:${w.toFixed(1)}%;--bd:${idx * 55}ms"></span></div>` +
+        `<div class="pc-val">${x.bedsPer100k.toFixed(1)} <small>govt beds / 100k</small></div></div>`;
+    };
+    let html = hubs.map((x, i) => rowHtml(x, i, "hub")).join("");
+    if (hubs.length && regList.length) html += `<div class="pc-divider">LARGE PUNJAB DISTRICTS WITH LOWEST GOVT BED DENSITY</div>`;
+    html += regList.map((x, i) => rowHtml(x, hubs.length + i, "reg")).join("");
+    host.innerHTML = html || `<div class="micro-note">Official BOS Punjab bed records apply to Punjab districts. Switch Province to Punjab or All provinces to view.</div>`;
+    return;
   }
-  html += regList.map((x, i) => renderRow(x, hubs.length + i, "reg")).join("");
+
+  // Default: HOT OSM Dec 2026 Mapped Hospitals & Clinics across all 38 cities
+  $("#infraChartTitle").textContent = "Mapped hospitals & clinics per 100,000 residents (Dec 2026)";
+  $("#infraChartSub").textContent = "All covered districts using HOT OpenStreetMap health facilities (Dec 2026, excluding pharmacies) and PBS 2023 population.";
+  $("#infraFootNote").textContent = "Source: HOT OSM Health Facilities (Dec 2026, HDX) ÷ PBS 2023 Census — public + private mapped facilities, not Oladoc listings.";
+
+  const hubs = matched.filter(x => isHub(x.city)).sort((a, b) => b.osmPer100k - a.osmPer100k).slice(0, 3);
+  const bigReg = matched.filter(x => !isHub(x.city) && x.pop >= 2500000).sort((a, b) => a.osmPer100k - b.osmPer100k).slice(0, 5);
+  const regList = bigReg.length ? bigReg : matched.filter(x => !isHub(x.city)).sort((a, b) => a.osmPer100k - b.osmPer100k).slice(0, 5);
+  const maxRate = Math.max(...[...hubs, ...regList].map(x => x.osmPer100k), 0.5);
+
+  const rowHtml = (x, idx, cls) => {
+    const w = Math.max(2.5, (x.osmPer100k / maxRate) * 100);
+    return `<div class="pc-row"><div class="pc-city"><strong>${esc(x.city.city_display)}</strong><small>${(x.pop / 1e6).toFixed(2)}M pop · ${fmt(x.fac.osmFacilities)} mapped facilities (${fmt(x.fac.osmHospitals)} hospitals)</small></div>` +
+      `<div class="pc-track"><span class="pc-fill ${cls}" style="width:${w.toFixed(1)}%;--bd:${idx * 55}ms"></span></div>` +
+      `<div class="pc-val">${x.osmPer100k.toFixed(2)} <small>facilities / 100k</small></div></div>`;
+  };
+  let html = hubs.map((x, i) => rowHtml(x, i, "hub")).join("");
+  if (hubs.length && regList.length) html += `<div class="pc-divider">LARGE DISTRICTS WITH LOWEST MAPPED FACILITY DENSITY (2.5M+ POP)</div>`;
+  html += regList.map((x, i) => rowHtml(x, hubs.length + i, "reg")).join("");
   host.innerHTML = html || `<div class="micro-note">No exact district matches in this province filter.</div>`;
 }
 
 function cityTableDialog() {
   const censusByCity = new Map(data.census.map(c => [norm(c.city), c]));
-  // Ensure Karachi includes all 7 PBS 2023 districts (including Keamari = 20,382,881) even if an older server instance is cached
   const khi = censusByCity.get("karachi");
   if (khi && Number(khi.population_2023) < 19000000) {
     censusByCity.set("karachi", { ...khi, population_2023: "20382881", pbs_district: "Karachi Division (7-district sum)" });
   }
   const rows = [...regionCities()]
-    .map(c => ({ city: c, ctx: censusByCity.get(norm(c.city_display)) || censusByCity.get(norm(c.city)) || {} }))
-    .sort((a, b) => number(a.city, "total_listed_doctors") - number(b.city, "total_listed_doctors"));
-  const html = `<p>Full 38-city directory snapshot paired with PBS 2023 Census district proxies.</p><div class="table-scroll"><table class="data-table"><thead><tr><th>CITY</th><th>PROVINCE</th><th class="num">DOCTORS</th><th class="num">2023 POP</th><th>CENSUS DISTRICT</th></tr></thead><tbody>` +
-    rows.map(({ city: c, ctx }) => `<tr><td>${esc(c.city_display)}</td><td>${esc(c.province)}</td><td class="num">${fmt(c.total_listed_doctors)}</td><td class="num">${ctx.population_2023 ? fmt(ctx.population_2023) : "—"}</td><td>${esc(ctx.pbs_district || "—")}</td></tr>`).join("") +
+    .map(c => ({ city: c, fac: getPublicFacility(c.city), ctx: censusByCity.get(norm(c.city_display)) || censusByCity.get(norm(c.city)) || {} }))
+    .sort((a, b) => a.fac.osmFacilities - b.fac.osmFacilities);
+  const html = `<p>All 38 cities comparing HOT OSM mapped facilities (Dec 2026), official BOS Punjab govt hospital beds, Oladoc online listings, and PBS 2023 Census district population.</p><div class="table-scroll"><table class="data-table"><thead><tr><th>CITY</th><th>PROVINCE</th><th class="num">2026 FACILITIES</th><th class="num">GOVT BEDS</th><th class="num">OLADOC</th><th class="num">2023 POP</th></tr></thead><tbody>` +
+    rows.map(({ city: c, fac, ctx }) => `<tr><td>${esc(c.city_display)}</td><td>${esc(c.province)}</td><td class="num">${fmt(fac.osmFacilities)}</td><td class="num">${fac.govtBeds != null ? fmt(fac.govtBeds) : "—"}</td><td class="num">${fmt(c.total_listed_doctors)}</td><td class="num">${ctx.population_2023 ? fmt(ctx.population_2023) : "—"}</td></tr>`).join("") +
     `</tbody></table></div>`;
-  openDialog("All 38 cities and 2023 Census context", html);
+  openDialog("All 38 cities: public facilities & 2023 Census", html);
 }
 
 function finderReferences(query) {
@@ -676,21 +760,27 @@ function paintDoctors(reset = true) {
 
   let matches = data.doctors.filter(d => (city === "All" || d.city === city) && (spec === "All" || d.specialty === spec));
   if (q) matches = matches.filter(d => [d.name, d.city_display, d.specialty_display, d.hospital].some(x => norm(x).includes(q)));
-  matches = matches.filter(d => { const fee = Number(d.fee_mid_pkr); return budget >= 50000 || !fee || fee <= budget; });
-  matches.sort((a, b) => (Number(a.fee_mid_pkr) || Infinity) - (Number(b.fee_mid_pkr) || Infinity));
+  const effFee = d => Number(d.fee_mid_pkr) || specialtyMedianFee.get(d.specialty) || 0;
+  matches = matches.filter(d => { const fee = effFee(d); return budget >= 50000 || !fee || fee <= budget; });
+  matches.sort((a, b) => (effFee(a) || Infinity) - (effFee(b) || Infinity));
 
   const total = matches.length;
   $("#resultCount").textContent = `${fmt(total)} ${total === 1 ? "result" : "results"}`;
-  $("#resultsTitle").textContent = city === "All" ? "Listed doctors" : `Doctors in ${data.cities.find(c => c.city === city)?.city_display || city}`;
+  $("#resultsTitle").textContent = city === "All" ? "Online-listed specialists" : `Specialists in ${data.cities.find(c => c.city === city)?.city_display || city}`;
 
   $("#doctorResults").innerHTML = matches.slice(0, shownDoctorCount).map(d => {
-    const fee = d.fee_min_pkr && d.fee_max_pkr
-      ? (Number(d.fee_min_pkr) === Number(d.fee_max_pkr) ? `PKR ${fmt(d.fee_mid_pkr)}` : `PKR ${fmt(d.fee_min_pkr)} – ${fmt(d.fee_max_pkr)}`)
-      : "Fee not listed";
+    let feeHtml;
+    if (d.fee_min_pkr && d.fee_max_pkr) {
+      feeHtml = Number(d.fee_min_pkr) === Number(d.fee_max_pkr) ? `PKR ${fmt(d.fee_mid_pkr)}` : `PKR ${fmt(d.fee_min_pkr)} – ${fmt(d.fee_max_pkr)}`;
+    } else if (specialtyMedianFee.has(d.specialty)) {
+      feeHtml = `Est. PKR ${fmt(specialtyMedianFee.get(d.specialty))}<span class="fee-est-tag">Specialty median</span>`;
+    } else {
+      feeHtml = "Fee not listed";
+    }
     const first = (d.name || "").replace(/^Dr\.?\s*/i, "").trim().slice(0, 1).toUpperCase() || "+";
     return `<article class="doctor-card"><div class="doctor-card-head"><div class="doctor-avatar">${esc(first)}</div><div><div class="doctor-name">${esc(d.name || "Doctor listing")}</div><div class="doctor-specialty">${esc(d.specialty_display)}</div></div></div>` +
       `<div class="doctor-meta"><div><span class="meta-icon">⌖</span><span>${esc(d.city_display)}</span></div><div><span class="meta-icon">⌂</span><span>${esc(d.hospital || "See linked listing for hospital")}</span></div></div>` +
-      `<div class="doctor-card-foot"><div><div class="fee-label">LISTED FEE</div><div class="fee-value">${fee}</div></div><a class="listing-link" href="${esc(d.url)}" target="_blank" rel="noopener">Open listing ↗</a></div></article>`;
+      `<div class="doctor-card-foot"><div><div class="fee-label">CONSULTATION FEE</div><div class="fee-value">${feeHtml}</div></div><a class="listing-link" href="${esc(d.url)}" target="_blank" rel="noopener">Open listing ↗</a></div></article>`;
   }).join("");
 
   $("#noResults").classList.toggle("hidden", total > 0);
@@ -721,13 +811,12 @@ function closeDialog() {
   $("#aboutButton").focus();
 }
 
-const aboutHtml = `<p>SymptoMap PK combines public Oladoc doctor listings, PBS 2023 Census district populations, and medical reference data from Wikidata, NHS, and MedlinePlus.</p>` +
-  `<h3>Key limits</h3>` +
-  `<div class="dialog-row">Doctor counts reflect this Oladoc snapshot only, not Pakistan's full licensed workforce.</div>` +
-  `<div class="dialog-row">Lahore shows 0 Dentists in the raw snapshot due to a source scrape gap; all other gap counts reflect absent directory listings.</div>` +
-  `<div class="dialog-row">Census figures are district-level totals from PBS 2023 (Karachi combines all 7 Karachi Division districts, including Keamari).</div>` +
-  `<div class="dialog-row">Symptom patterns describe medical reference text and do not diagnose or estimate disease prevalence.</div>` +
-  `<h3>Data sources</h3><p>Oladoc public directory · <a href="https://www.pbs.gov.pk/result-excel/" target="_blank" rel="noopener">PBS 2023 Census Table 1</a> · Wikidata, NHS, MedlinePlus.</p>`;
+const aboutHtml = `<p>SymptoMap PK separates <b>public infrastructure context</b> (2023–2026) from its <b>online specialist referral prototype</b> (Dec 2026 Oladoc listings) and medical reference symptom patterns.</p>` +
+  `<h3>Data layers (2023–2026)</h3>` +
+  `<div class="dialog-row"><b>Public Infrastructure (Section 04):</b> HOT OpenStreetMap Health Facilities (Dec 2026, HDX — 4,331 mapped hospitals &amp; clinics nationwide) and Bureau of Statistics Punjab official Government Hospitals &amp; Beds (2023), paired with PBS 2023 Census (Karachi = 7 districts including Keamari).</div>` +
+  `<div class="dialog-row"><b>Online Specialist Prototype (Find a Specialist):</b> Dec 2026 Oladoc listings demonstrate an India eSanjeevani-style online directory. Missing private fees (6.9%) display the specialty median estimate; private fees are never imputed onto government facilities.</div>` +
+  `<div class="dialog-row"><b>Audit Note:</b> Lahore shows 0 Dentists in the raw Oladoc snapshot due to a source scrape gap.</div>` +
+  `<div class="dialog-row"><b>Symptom Mining (Section 03):</b> Wikidata, NHS, and MedlinePlus reference data (1,248 conditions, 193 symptoms). Descriptive only — not medical diagnosis.</div>`;
 
 function districtDialog() {
   const rows = data.districts.slice().sort((a, b) => a.province.localeCompare(b.province) || a.pbs_district.localeCompare(b.pbs_district));
@@ -765,6 +854,9 @@ $("#provinceFilter").addEventListener("change", () => {
 $("#gapCityFilter").addEventListener("change", () => { selectedGapCity = $("#gapCityFilter").value; paintMatrix(regionCities()); });
 $("#jumpToMap").onclick = () => $(".map-row").scrollIntoView({ behavior: "smooth", block: "center" });
 $$(".story-tab").forEach(t => t.addEventListener("click", () => { activeStory = t.dataset.story; paintStory(); }));
+$$(".infra-tab").forEach(b => b.addEventListener("click", () => { activeInfra = b.dataset.infra; paintCensus(regionCities()); }));
+const simProtoBtn = $("#simTryPrototype");
+if (simProtoBtn) simProtoBtn.onclick = () => { $("#doctorCity").value = "All"; $("#doctorSpecialty").value = "psychologist"; setView("finder"); paintDoctors(); };
 
 $("#doctorCity").onchange = () => paintDoctors();
 $("#doctorSpecialty").onchange = () => paintDoctors();
@@ -950,6 +1042,7 @@ async function start() {
     const response = await fetch("/api/data");
     if (!response.ok) throw new Error("Could not load local data");
     data = await response.json();
+    buildSpecialtyMedians();
     fillFilters();
     paintOverview();
     paintDoctors();

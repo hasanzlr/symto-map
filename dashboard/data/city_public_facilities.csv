@@ -1,0 +1,39 @@
+city,city_display,province,pbs_district,population_2023,osm_facilities,osm_hospitals,bos_govt_hospitals,bos_govt_beds,bos_private_hospitals,bos_total_beds,is_exact_district
+karachi,Karachi,Sindh,Karachi Division (7-district sum),20382881,1877,893,,,,,1
+lahore,Lahore,Punjab,Lahore District,13004135,372,239,49,16064,23,22154,1
+islamabad,Islamabad,ICT,Islamabad District,2363863,119,82,,,,,1
+rawalpindi,Rawalpindi,Punjab,Rawalpindi District,6118911,149,107,16,3341,5,4301,1
+faisalabad,Faisalabad,Punjab,Faisalabad District,9075819,141,104,19,4285,11,5567,1
+multan,Multan,Punjab,Multan District,5362305,63,53,18,3063,2,3238,1
+peshawar,Peshawar,KPK,Peshawar District,4758762,100,64,,,,,1
+hyderabad,Hyderabad,Sindh,Hyderabad District,2432540,74,62,,,,,1
+quetta,Quetta,Balochistan,Quetta District,2595492,29,22,,,,,1
+gujranwala,Gujranwala,Punjab,Gujranwala District,5959750,49,39,11,952,10,2547,1
+bahawalpur,Bahawalpur,Punjab,Bahawalpur District,4284964,36,22,12,2333,0,2333,1
+sargodha,Sargodha,Punjab,Sargodha District,4334448,14,8,16,1287,2,1507,1
+sialkot,Sialkot,Punjab,Sialkot District,4499394,36,28,9,841,2,1256,1
+gujrat,Gujrat,Punjab,Gujrat District,3219375,71,54,14,535,2,835,1
+sahiwal,Sahiwal,Punjab,Sahiwal District,2881811,10,5,7,955,2,1135,1
+mardan,Mardan,KPK,Mardan District,2744898,20,12,,,,,1
+abbottabad,Abbottabad,KPK,Abbottabad District,1419072,16,12,,,,,1
+rahim-yar-khan,Rahim Yar Khan,Punjab,Rahim Yar Khan District,5564703,15,11,6,1193,,1193,1
+jhelum,Jhelum,Punjab,Jhelum District,1382308,19,16,6,420,1,470,1
+okara,Okara,Punjab,Okara District,3515490,9,7,6,549,,549,1
+kasur,Kasur,Punjab,Kasur District,4084286,12,5,7,478,1,508,1
+dera-ghazi-khan,Dera Ghazi Khan,Punjab,Dera Ghazi Khan District,3393705,12,10,7,1133,,1133,1
+toba-tek-singh,Toba Tek Singh,Punjab,Toba Tek Singh District,2524044,9,7,7,652,,652,1
+chakwal,Chakwal,Punjab,Chakwal District,1734854,11,6,6,390,1,420,1
+wah-cantt,Wah Cantt,Punjab,Rawalpindi District,6118911,149,107,16,3341,5,4301,0
+nowshera,Nowshera,KPK,Nowshera District,1740705,8,7,,,,,1
+muzaffargarh,Muzaffargarh,Punjab,Muzaffargarh District,5015325,12,11,6,653,1,1053,1
+jhang,Jhang,Punjab,Jhang District,3065639,4,3,8,606,1,806,1
+haripur,Haripur,KPK,Haripur District,1174783,13,12,,,,,1
+khanewal,Khanewal,Punjab,Khanewal District,3364077,16,6,6,473,,473,1
+mandi-bahauddin,Mandi Bahauddin,Punjab,Mandi Bahauddin District,1829486,20,14,7,429,1,439,1
+hafizabad,Hafizabad,Punjab,Hafizabad District,1319909,6,6,3,197,,197,1
+swabi,Swabi,KPK,Swabi District,1894600,7,6,,,,,1
+bahawalnagar,Bahawalnagar,Punjab,Bahawalnagar District,3550342,8,7,6,643,,643,1
+ferozewala,Ferozewala,Punjab,Sheikhupura District,4049418,32,25,10,1142,4,1312,0
+gojra,Gojra,Punjab,Toba Tek Singh District,2524044,9,7,7,652,,652,0
+mansehra,Mansehra,KPK,Mansehra District,1797177,8,6,,,,,1
+ali-pur,Ali Pur,Punjab,Muzaffargarh District,5015325,12,11,6,653,1,1053,0

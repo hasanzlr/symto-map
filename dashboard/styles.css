@@ -424,3 +424,10 @@ html.motion-on .kg-heart-beat{transform-box:fill-box;transform-origin:center;ani
 html.motion-on .kg-grow-y{transform-box:fill-box;transform-origin:bottom center;animation:kg-bar-rise 2.8s ease-in-out infinite}
 html.motion-on .kg-van{animation:kg-van-drive 5.8s linear infinite}
 html.motion-on .kg-road-dash{animation:kg-road-move 1.2s linear infinite}
+
+/* Section 04 metric switcher & estimated fee badge */
+.infra-tabs{display:flex;gap:6px;background:var(--surface-2);padding:4px;border-radius:14px;flex-wrap:wrap}
+.infra-tab{border:0;background:transparent;color:var(--text-2);font-size:11px;font-weight:600;padding:7px 12px;border-radius:10px;transition:background 200ms var(--ease),color 200ms var(--ease)}
+.infra-tab:hover{color:var(--text)}
+.infra-tab.active{background:var(--accent);color:#fff}
+.fee-est-tag{display:inline-block;margin-left:6px;padding:2px 6px;border-radius:6px;background:var(--surface-2);color:var(--text-2);font-size:9px;font-weight:600;vertical-align:middle}

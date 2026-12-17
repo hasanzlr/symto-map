@@ -50,6 +50,7 @@ PAYLOAD = {
     "diseases": read_table("dim_diseases"),
     "cooccurrence": read_table("fact_symptom_cooccurrence"),
     "symptoms": read_table("dim_symptoms"),
+    "public_facilities": read_table("city_public_facilities"),
     "symptom_companions": build_symptom_companions(),
 }
 
