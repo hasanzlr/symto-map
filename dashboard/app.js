@@ -266,14 +266,18 @@ function paintOverview() {
   $("#hubBar").style.width = `${hubAvg ? 100 : 0}%`;
   $("#regionalBar").style.width = `${hubAvg ? Math.max(4, (regAvg / hubAvg) * 100) : 0}%`;
 
-  paintFeeStrip(cities);
-  paintMap(cities);
-  paintMatrix(cities);
-  paintGapList();
-  paintStory();
-  paintCensusSpotlight(cities);
-  paintCensus(cities);
-  paintSimulator();
+  for (const fn of [
+    () => paintFeeStrip(cities),
+    () => paintMap(cities),
+    () => paintMatrix(cities),
+    () => paintGapList(),
+    () => paintStory(),
+    () => paintCensusSpotlight(cities),
+    () => paintCensus(cities),
+    () => paintSimulator()
+  ]) {
+    try { fn(); } catch (err) { console.error("[SymptoMap] Section error:", err); }
+  }
 }
 
 function paintFeeStrip(cities) {
@@ -682,10 +686,12 @@ function paintCensus(cities) {
     })
     .filter(Boolean);
 
+  const setTxt = (sel, txt) => { const el = $(sel); if (el) el.textContent = txt; };
+
   if (activeInfra === "beds") {
-    $("#infraChartTitle").textContent = "Official government hospital beds per 100,000 residents (BOS Punjab)";
-    $("#infraChartSub").textContent = "Punjab official government hospital bed capacity compared with PBS 2023 district population (exact district matches).";
-    $("#infraFootNote").textContent = "Source: Bureau of Statistics Punjab (official govt hospitals & beds) ÷ PBS 2023 Census.";
+    setTxt("#infraChartTitle", "Official government hospital beds per 100,000 residents (BOS Punjab)");
+    setTxt("#infraChartSub", "Punjab official government hospital bed capacity compared with PBS 2023 district population (exact district matches).");
+    setTxt("#infraFootNote", "Source: Bureau of Statistics Punjab (official govt hospitals & beds) ÷ PBS 2023 Census.");
 
     const withBeds = matched.filter(x => x.bedsPer100k != null);
     const hubs = withBeds.filter(x => isHub(x.city)).sort((a, b) => b.bedsPer100k - a.bedsPer100k).slice(0, 3);
@@ -707,9 +713,9 @@ function paintCensus(cities) {
   }
 
   // Default: HOT OSM Dec 2026 Mapped Hospitals & Clinics across all 38 cities
-  $("#infraChartTitle").textContent = "Mapped hospitals & clinics per 100,000 residents (Dec 2026)";
-  $("#infraChartSub").textContent = "All covered districts using HOT OpenStreetMap health facilities (Dec 2026, excluding pharmacies) and PBS 2023 population.";
-  $("#infraFootNote").textContent = "Source: HOT OSM Health Facilities (Dec 2026, HDX) ÷ PBS 2023 Census — public + private mapped facilities, not Oladoc listings.";
+  setTxt("#infraChartTitle", "Mapped hospitals & clinics per 100,000 residents (Dec 2026)");
+  setTxt("#infraChartSub", "All covered districts using HOT OpenStreetMap health facilities (Dec 2026, excluding pharmacies) and PBS 2023 population.");
+  setTxt("#infraFootNote", "Source: HOT OSM Health Facilities (Dec 2026, HDX) ÷ PBS 2023 Census — public + private mapped facilities, not Oladoc listings.");
 
   const hubs = matched.filter(x => isHub(x.city)).sort((a, b) => b.osmPer100k - a.osmPer100k).slice(0, 3);
   const bigReg = matched.filter(x => !isHub(x.city) && x.pop >= 2500000).sort((a, b) => a.osmPer100k - b.osmPer100k).slice(0, 5);
@@ -1042,13 +1048,18 @@ async function start() {
     const response = await fetch("/api/data");
     if (!response.ok) throw new Error("Could not load local data");
     data = await response.json();
+  } catch (e) {
+    $(".main-area").innerHTML = `<div class="empty-state"><h3>Dashboard data could not be loaded.</h3><p>Start the local server with <code>python app.py</code> inside the dashboard folder.</p></div>`;
+    return;
+  }
+  try {
     buildSpecialtyMedians();
     fillFilters();
     paintOverview();
     paintDoctors();
     initScrollReveal();
-  } catch (e) {
-    $(".main-area").innerHTML = `<div class="empty-state"><h3>Dashboard data could not be loaded.</h3><p>Start the local server with <code>python app.py</code> inside the dashboard folder.</p></div>`;
+  } catch (err) {
+    console.error("[SymptoMap] Render error:", err);
   }
 }
 start();

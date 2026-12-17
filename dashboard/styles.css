@@ -189,9 +189,9 @@ html:not(.motion-on) .waffle-dot{transform:scale(1);opacity:1}
 .waffle-key.reg{background:var(--avoid)}
 .waffle-unit{margin-left:auto;color:var(--text-3)}
 
-/* Scroll reveal choreography */
-html.motion-on .reveal-target{opacity:0;transform:translateY(18px);transition:opacity 520ms var(--ease-out-expo),transform 580ms var(--ease-spring)}
-html.motion-on .reveal-target.in-view{opacity:1;transform:none}
+/* Scroll reveal choreography (never hides panels at opacity:0 so nothing can vanish) */
+html.motion-on .reveal-target{transform:translateY(10px);transition:transform 520ms var(--ease-spring)}
+html.motion-on .reveal-target.in-view{transform:none}
 
 /* Spring pop keyframes for dots, chips, cells, and bars */
 @keyframes kg-pop{
