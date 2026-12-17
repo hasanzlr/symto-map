@@ -1,89 +1,74 @@
-# SymptoMap PK — Presentation Script (Roman Urdu, ~10–11 min)
+# SymptoMap PK — Easy Presentation Script (Slides 1–8 + Live Demo)
 
-Keep it light and conversational. Let the dashboard visuals carry the details — say only 1–2 strong numbers per section.
-
----
-
-## Part 1 — Hasan (0:00 – 3:30)
-**Focus: Problem kya hai aur doctors kahan concentrated hain**
-
-- **`[Hero Card + 100-Dot Waffle]`**
-  > "Assalam-o-Alaikum everyone. Humara project hai **SymptoMap PK**. Idea bohat simple hai: Pakistan mein public healthcare data alag alag jagahon par bikhra hua hai. Hum ne 2 cheezein combine ki hain — medical reference data se symptoms ke patterns, aur Oladoc ke public doctor listings — taake dekh sakein ke specialists kahan available hain aur kahan gaps hain. Ek quick note: yeh koi diagnostic tool nahi hai, sirf descriptive analysis hai."
-  >
-  > "Sab se pehla finding aap ke samne in 100 dots mein hai. Har dot 1% listed doctors show karta hai. **91 blue dots sirf 7 bade shehron ke hain**, aur baqi **31 cities sirf 9 coral dots** share kar rahi hain."
-
-- **`[Scroll to Section 01 · Map & Fees]`**
-  > "Map pe bhi yehi clear dikh raha hai. Blue circles 7 major hubs hain — Karachi, Lahore, Islamabad waghera — aur gray circles baqi 31 shehar."
-  >
-  > **`[Click Lahore ya Karachi, phir click Ali Pur ya Bahawalnagar]`**
-  >
-  > "Agar compare karein to major hubs mein average **5,500+ doctors per city** listed hain, jabke regional cities mein sirf **128** — taqreeban **43 times ka farq**. Right side pe fees bhi simple 3 bands mein dikhayi hain: **87% doctors ki fee PKR 3,000 ya us se kam hai**, median 2,000 hai."
-
-- **`[Scroll to Section 02 · Coverage Grid]`**
-  > "Is concentration ka sidha asar yahan dikhta hai. Har coral `!` ka matlab hai ke us city mein us common specialty ka koi online listing nahi mila. Jaise hi hum bade hubs se bahar jaate hain, specialists dramatically drop ho jaate hain. Ab main **Abdullah** ko hand over karta hoon jo batayega ke yeh gaps kis tarah patient symptoms aur population se connect hote hain."
+**Speaker Order:** Hasan (Part 1) → Abdullah (Part 2) → Saad (Part 3)  
+**Total Time:** ~10–11 minutes (leaves room for Q&A)  
+**Rule:** Har slide par sirf main baat bolo — har number ya table read mat karo.
 
 ---
 
-## Part 2 — Abdullah (3:30 – 7:00)
-**Focus: Symptoms ka care gaps se link aur real population scale**
+## PART 1 — HASAN (Slides 1, 2, 3 · ~3 min)
 
-- **`[Scroll to Section 03 · 3 Story Tabs]`**
-  > "Thank you Hasan. Medical side pe hum ne 1,248 conditions aur 193 symptoms analyze kiye. Complex 16-cluster scatter plot dikhane ke bajaye, hum ne 3 sab se common everyday health areas highlight kiye hain jo sab easily samajh sakein."
-  >
-  > **`[Heart & Breathing tab already open]`**
-  >
-  > "Pehla hai **Heart & Breathing**. Data mein **chest pain aur shortness of breath** saath aane ke chances normal se **5.5 times zyada** hain — aur right side pe dekhein, **18 cities mein ek bhi listed Cardiologist nahi hai**."
-  >
-  > **`[Click MENTAL HEALTH tab]`**
-  >
-  > "Doosra **Mental Health** — yeh humare poore dataset ka sab se strong link hai. **Anxiety aur depression 8.4 times zyada** saath appear hote hain, aur **17 cities mein koi listed Psychologist nahi**."
-  >
-  > **`[Click 'anxiety' pill — 2 sec pause while top 5 bars animate]`**
-  >
-  > "Aur kisi bhi symptom pe click karke us ke top 5 companion symptoms foran dekh sakte hain."
-  >
-  > **`[Click STOMACH & DIGESTIVE tab briefly]`**
-  >
-  > "Same pattern **Stomach & Digestive** mein hai — **17 cities mein Gastroenterologist missing** hai."
+### Slide 1 — Title & Pakistan Map
+> "Assalam-o-Alaikum everyone. Humara project hai **SymptoMap PK**. Simple idea yeh hai ke hum ne Pakistan mein medical symptoms aur doctor availability ka public data ek jagah collect kiya hai, taake dekha ja sake ke specialists kahan zyada hain aur kahan missing hain. Quick note: yeh diagnosis tool nahi hai, sirf public data analysis hai."
+>
+> "Right side par Pakistan ka map dekhein — blue dots **7 bade shehar** hain, aur gray dots baqi **31 cities**."
 
-- **`[Scroll to Section 04 · Public Infrastructure & PBS 2023 Census]`**
-  > "Ab ek important baat: Oladoc private online listings hain — to population ke against fair comparison ke liye hum ne **Dec 2026 HOT OpenStreetMap mapped hospitals & clinics** aur **official Bureau of Statistics Punjab ke Government Hospital Beds** ko **PBS 2023 Census** ke saath match kiya."
-  >
-  > "Yahan clear gap dikhta hai: **Karachi** mein har 1 lakh logon pe **9.2 mapped facilities** aur **Islamabad** mein **5.0** hain, jabke **Muzaffargarh (5M pop)** aur **Rahim Yar Khan (5.56M pop)** mein **0.25 ke qareeb**."
-  >
-  > **`[Click 'Govt Hospital Beds (Punjab)' tab]`**
-  >
-  > "Aur official government data mein bhi yehi story hai: **Lahore mein 123.5 govt hospital beds per 100k** hain, jabke us ke bilkul saath **Kasur mein sirf 11.7** aur **Muzaffargarh mein 13.0** — yani **10 times ka official government gap**. Ab **Saad** batayega ke doosre countries ne is ko kaise solve kiya aur hum ne is ka online prototype kaise banaya."
+### Slide 2 — Data Sources (Simple Summary)
+> "Hum ne 3 types ka public data use kiya hai:"
+> - "**Pehla:** Medical reference websites (Wikidata, NHS, MedlinePlus) se **1,248 diseases** aur **193 symptoms**."
+> - "**Doosra:** **Oladoc (Dec 2026)** se 38 cities ke online doctor listings — jin se humein specialties aur fees mili."
+> - "**Teesra:** **PBS 2023 Census**, **Dec 2026 mapped hospitals/clinics (OSM)**, aur **official Punjab Government hospital beds** — taake population ke against fair comparison ho sake."
+
+### Slide 3 — 90.8% in 7 Major Hubs
+> "Pehla bara finding yeh hai: **90.8% listed doctors sirf 7 bade shehron mein hain** — Karachi, Lahore, Islamabad, Rawalpindi, Faisalabad, Multan aur Peshawar. Baqi 31 shehar sirf **9.2%** share karte hain. Ab main **Abdullah** ko hand over karta hoon."
 
 ---
 
-## Part 3 — Saad (7:00 – 10:30)
-**Focus: Real-world government solutions, live simulator, aur patient finder**
+## PART 2 — ABDULLAH (Slides 4, 5, 6 · ~3.5 min)
 
-- **`[Scroll to Section 05 · 3 Case Cards]`**
-  > "Thanks Abdullah. Problem dikhana aasaan hai, lekin hum ne yeh bhi dekha ke doosre countries ne rural doctor shortage ko practically kaise solve kiya. 3 proven models hain:"
-  >
-  > - "**Pehla: India ka eSanjeevani** — Hub-and-spoke telemedicine. Unhon ne rural clinics ko bade shehron ke specialists se video pe connect kiya, **500 million se zyada consultations** ho chuki hain. Pakistan mein mental health aur initial cardio/GI triage is se 6–18 months mein cover ho sakti hai."
-  > - "**Doosra: Thailand ka CPIRD** — Unhon ne rural districts ke students ko medical seats di aur local hospitals mein train kiya. Result: un ki rural retention **18% se barh kar 29%** ho gayi."
-  > - "**Teesra: Brazil ka Mais Médicos** — 3-year targeted postings ke zariye **18,000 doctors** underserved towns mein bheje, jis se severe shortage areas **35% kam** ho gaye."
+### Slide 4 — Big Drop Outside Hubs + Real Population
+> "Thank you Hasan. Agar average dekhein to har major hub mein **5,558** listed doctors hain, jabke doosre 31 cities mein sirf **128** — yani **43 times ka farq**."
+>
+> "Aur yeh is liye nahi ke in districts ki aabadi kam hai. **PBS 2023 Census** dekhein: **Rahim Yar Khan** 5.6 million aur **Muzaffargarh** 5 million aabadi ke districts hain. Official **Punjab Government data** mein bhi yehi gap hai — Lahore mein har 1 lakh logon par **123.5 govt hospital beds** hain, jabke Kasur mein **11.7** aur Muzaffargarh mein **13.0**."
 
-- **`[Scroll to Hypothetical Pakistan Simulator]`**
-  > "Isko visualize karne ke liye hum ne ek simple **hypothetical planning model** banaya hai — yeh forecast nahi hai, sirf impact samjhane ke liye hai."
-  >
-  > **`[Pehle teeno toggles OFF karo → 287 gaps open]`**
-  >
-  > "Abhi **287 gaps open** hain. Dekhein agar sirf **Telemedicine** on karein..." **`[Toggle 1 ON — pause 2 sec for arcs]`** "...to **144 gaps (50%)** target scope mein aa jaate hain. Ab **Rotating Specialists** on karein..." **`[Toggle 2 ON]`** "...**243 (85%)** cover ho jaate hain. Aur long-term **Local Training Pipeline** add karein..." **`[Toggle 3 ON]`** "...to **93% core clinical gaps (266 of 287)** cover ho jaate hain — aur hum ne jaan-boojh kar **21 non-essential cosmetic aur small-town tertiary surgery gaps** open chhode hain taake model realistic rahe, 100% fake na lage."
+### Slide 5 — 287 Missing Specialties
+> "Is ka matlab yeh nahi ke wahan koi doctor nahi — government DHQ aur BHU basic care dete hain. Lekin **specialists** bohat tezi se gayab ho jaate hain. Humare data mein **29 cities mein 287 common specialties missing** aayi hain — jaise **Cardiologist aur Neurologist 18 cities mein**, aur **Psychologist aur Gastroenterologist 17 cities mein**."
+> *(Note: agar koi pooche to Lahore mein 0 dentists ek scrape gap tha jo hum ne note kar diya hai.)*
 
-- **`[Click 'Try the Online Specialist Prototype (Oladoc) →']`**
-  > "Lastly, India ke **eSanjeevani** model se inspire ho kar hum ne **Oladoc ke Dec 2026 online listings** ko use karke ek working **Online Specialist Prototype** banaya hai. Underserved shehron ke residents yahan specialty aur budget filter karke available hub specialists dekh sakte hain — aur jahan private fee missing thi (6.9%), wahan hum ne transparently **specialty median estimate** show kiya hai (government hospitals par nahi, sirf missing private profiles par)."
-  >
-  > **`[Set PKR 2,000 fee cap, show cards + Est. median badge]`**
-  >
-  > "Thank you everyone — koi bhi question ho to hum ready hain."
+### Slide 6 — Symptom Patterns
+> "Medical data se hum ne dekha ke kaun se symptoms saath aate hain. Sab se strong link **Depression aur Anxiety** ka hai (**8.4× zyada chances**), aur us ke baad **Stomach symptoms** (**6.7×**) aur **Breathing/Chest symptoms** (**5.5×**). Yani jin symptoms ka link sab se strong hai, unhi ke specialists (Psychologist, Gastroenterologist, Cardiologist) regional cities mein sab se zyada missing hain. Ab **Saad** solutions aur live dashboard dikhayega."
 
 ---
 
-## 3-Line Q&A Cheat Sheet (Sirf agar instructor pooche)
-- **"Data mining kahan gayi?"** → *"Hum ne backend mein FP-Growth association rules aur Ward hierarchical clustering (16 groups) run ki hai — aap upar **'All 16 symptom groups'** button pe click karke poora breakdown dekh sakte hain. Main screen sirf audience ke liye simple rakhi hai."*
-- **"Kya aap ne sirf private Oladoc data se per-capita gap nikala?"** → *"Nahi sir — Section 04 mein hum ne specially **HOT OSM Dec 2026 mapped hospitals/clinics** aur **official BOS Punjab Government Hospital Beds** use kiye hain taake population comparison factually accurate ho. Oladoc ko hum ne online specialist discovery aur eSanjeevani-style referral prototype ke liye use kiya hai."*
-- **"Missing fees ka kya kiya?"** → *"Oladoc ke 6.9% missing-fee doctors par hum ne specialty ka **median** impute karke transparently `Est.` label diya hai — mean nahi, taake high-fee outliers skew na karein, aur govt hospitals par private fee kabhi impute nahi ki."*
+## PART 3 — SAAD (Slides 7, 8 + Live Dashboard · ~4 min)
+
+### Slide 7 — How 3 Countries Solved This
+> "Thanks Abdullah. Problem dikhane ke baad hum ne dekha ke doosre mulkon ne rural doctor shortage practically kaise solve ki:"
+> - "**India (eSanjeevani):** Rural clinics ko bade shehron ke specialists se video pe connect kiya — **500 million+ consultations** ho chuki hain."
+> - "**Thailand (CPIRD):** Rural students ko medical seats di aur local hospitals mein train kiya — un ki rural retention **18% se barh kar 29%** ho gayi."
+> - "**Brazil (Mais Médicos):** 3-year contracts par **18,000 doctors** underserved towns mein bheje — jis se severe shortage areas **35% kam** ho gaye."
+
+### Slide 8 — Verify → Pilot → Measure
+> "Aakhir mein hum yeh nahi keh rahe ke sirf online data dekh kar seedha paisa laga dein. Humara plan 3 simple steps ka hai:"
+> 1. "**Verify:** Pehle 2–3 high-gap districts ke hospitals/clinics se ground par confirm karein."
+> 2. "**Pilot:** Wahan ek chhota trial chalayein — telehealth ya visiting specialists."
+> 3. "**Measure:** Wait time aur patient access track karein; agar faida ho tab baqi shehron mein expand karein."
+
+### Live Dashboard Demo (~1.5 min)
+1. **Show Hero 100-Dot Waffle & Pakistan Map:** *"91 blue dots 7 hubs ke hain, 9 coral dots baqi 31 cities ke."*
+2. **Scroll to Section 04 (Official Govt Beds tab):** *"Yeh official BOS Punjab govt beds aur Dec 2026 mapped facilities ka proof hai."*
+3. **Scroll to Section 05 (Live Pakistan Simulator):**
+   - Start with all 3 toggles OFF (`287 remaining`), then flip them ON one by one:
+   - Toggle 1 (**Telemedicine**) → **`144 covered (50%)`**
+   - Toggle 2 (**Rotating Specialists in 1.5M+ districts**) → **`243 covered (85%)`**
+   - Toggle 3 (**Local Pipeline**) → **`266 covered (93%)`** — *"Hum ne jaan-boojh kar 21 niche cosmetic/surgical gaps open chhode hain taake model realistic rahe."*
+4. **Click `Try the Online Specialist Prototype (Oladoc) →`:**
+   - *"India ke eSanjeevani model ki tarah, yahan koi bhi resident apni city, specialty aur budget filter karke available hub specialists dhoondh sakta hai. Jahan fee missing thi (6.9%), wahan hum ne specialty median estimate show kiya hai."*
+   - *"Thank you everyone — koi bhi question ho to hum ready hain!"*
+
+---
+
+## Quick Q&A Answers (2 Lines Each)
+- **"Kya yeh sirf Oladoc private data hai?"** → *"Nahi sir, population comparison ke liye hum ne **PBS 2023 Census**, **HOT OSM (Dec 2026)** mapped hospitals, aur **official BOS Punjab Govt Hospital Beds** use kiye hain. Oladoc sirf specialist-level gaps aur online finder prototype ke liye hai."*
+- **"Simulator ke numbers (50%, 85%, 93%) kahan se aaye?"** → *"Yeh predictive forecast nahi, ek simple rule-based eligibility model hai: har gap check hota hai ke kya woh telemedicine, 1.5M+ district rotating clinic, ya core rural training ke scope mein aata hai."*
+- **"Data mining kahan hai?"** → *"Backend mein **FP-Growth association rules** aur **Ward hierarchical clustering (16 groups)** use hui hai — aap dashboard ke top-right par **'All 16 symptom groups'** button se dekh sakte hain."*
