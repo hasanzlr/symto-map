@@ -1,0 +1,39 @@
+﻿city,province,pbs_district,population_2023,mapping_note
+Karachi,Sindh,Karachi Division (6-district sum),18314430.0,Sum of six Karachi district populations; directory city listing is not district-disaggregated
+Lahore,Punjab,Lahore District,13004135.0,Exact city-name to district-name match; district population proxy
+Islamabad,ICT,Islamabad District,2363863.0,Exact city-name to district-name match; district population proxy
+Rawalpindi,Punjab,Rawalpindi District,6118911.0,Exact city-name to district-name match; district population proxy
+Faisalabad,Punjab,Faisalabad District,9075819.0,Exact city-name to district-name match; district population proxy
+Multan,Punjab,Multan District,5362305.0,Exact city-name to district-name match; district population proxy
+Peshawar,KPK,Peshawar District,4758762.0,Exact city-name to district-name match; district population proxy
+Hyderabad,Sindh,Hyderabad District,2432540.0,Exact city-name to district-name match; district population proxy
+Quetta,Balochistan,Quetta District,2595492.0,Exact city-name to district-name match; district population proxy
+Gujranwala,Punjab,Gujranwala District,5959750.0,Exact city-name to district-name match; district population proxy
+Bahawalpur,Punjab,Bahawalpur District,4284964.0,Exact city-name to district-name match; district population proxy
+Sargodha,Punjab,Sargodha District,4334448.0,Exact city-name to district-name match; district population proxy
+Sialkot,Punjab,Sialkot District,4499394.0,Exact city-name to district-name match; district population proxy
+Gujrat,Punjab,Gujrat District,3219375.0,Exact city-name to district-name match; district population proxy
+Sahiwal,Punjab,Sahiwal District,2881811.0,Exact city-name to district-name match; district population proxy
+Mardan,KPK,Mardan District,2744898.0,Exact city-name to district-name match; district population proxy
+Abbottabad,KPK,Abbottabad District,1419072.0,Exact city-name to district-name match; district population proxy
+Rahim Yar Khan,Punjab,Rahim Yar Khan District,5564703.0,Exact city-name to district-name match; district population proxy
+Jhelum,Punjab,Jhelum District,1382308.0,Exact city-name to district-name match; district population proxy
+Okara,Punjab,Okara District,3515490.0,Exact city-name to district-name match; district population proxy
+Kasur,Punjab,Kasur District,4084286.0,Exact city-name to district-name match; district population proxy
+Dera Ghazi Khan,Punjab,Dera Ghazi Khan District,3393705.0,Exact city-name to district-name match; district population proxy
+Toba Tek Singh,Punjab,Toba Tek Singh District,2524044.0,Exact city-name to district-name match; district population proxy
+Chakwal,Punjab,Chakwal District,1734854.0,Exact city-name to district-name match; district population proxy
+Wah Cantt,Punjab,Rawalpindi District,6118911.0,City is within the named district; district population proxy
+Nowshera,KPK,Nowshera District,1740705.0,Exact city-name to district-name match; district population proxy
+Muzaffargarh,Punjab,Muzaffargarh District,5015325.0,Exact city-name to district-name match; district population proxy
+Jhang,Punjab,Jhang District,3065639.0,Exact city-name to district-name match; district population proxy
+Haripur,KPK,Haripur District,1174783.0,Exact city-name to district-name match; district population proxy
+Khanewal,Punjab,Khanewal District,3364077.0,Exact city-name to district-name match; district population proxy
+Mandi Bahauddin,Punjab,Mandi Bahauddin District,1829486.0,Exact city-name to district-name match; district population proxy
+Hafizabad,Punjab,Hafizabad District,1319909.0,Exact city-name to district-name match; district population proxy
+Swabi,KPK,Swabi District,1894600.0,Exact city-name to district-name match; district population proxy
+Bahawalnagar,Punjab,Bahawalnagar District,3550342.0,Exact city-name to district-name match; district population proxy
+Ferozewala,Punjab,Sheikhupura District,4049418.0,City mapped to its surrounding district; district population proxy
+Gojra,Punjab,Toba Tek Singh District,2524044.0,City is within the named district; district population proxy
+Mansehra,KPK,Mansehra District,1797177.0,Exact city-name to district-name match; district population proxy
+Ali Pur,Punjab,Muzaffargarh District,5015325.0,City mapped to its surrounding district; district population proxy

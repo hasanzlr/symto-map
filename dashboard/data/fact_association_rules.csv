@@ -1,0 +1,237 @@
+﻿antecedents,consequents,support,confidence,lift,rule_id,rule_label
+depression,anxiety,0.0473,0.6629,8.356999999999999,1,depression -> anxiety
+anxiety,depression,0.0473,0.596,8.356999999999999,2,anxiety -> depression
+"diarrhea, nausea","abdominal pain, vomiting",0.0312,0.4432,6.745,3,"diarrhea, nausea -> abdominal pain, vomiting"
+"abdominal pain, vomiting","diarrhea, nausea",0.0312,0.4756,6.745,4,"abdominal pain, vomiting -> diarrhea, nausea"
+sneezing,cough,0.0312,0.8864,6.704,5,sneezing -> cough
+"abdominal pain, nausea","diarrhea, fever",0.0304,0.4935,6.221,6,"abdominal pain, nausea -> diarrhea, fever"
+"diarrhea, fever","abdominal pain, nausea",0.0304,0.3838,6.221,7,"diarrhea, fever -> abdominal pain, nausea"
+"diarrhea, nausea","abdominal pain, fever",0.0304,0.4318,6.124,8,"diarrhea, nausea -> abdominal pain, fever"
+"abdominal pain, fever","diarrhea, nausea",0.0304,0.4318,6.124,9,"abdominal pain, fever -> diarrhea, nausea"
+"diarrhea, vomiting","abdominal pain, nausea",0.0312,0.3679,5.963,10,"diarrhea, vomiting -> abdominal pain, nausea"
+"abdominal pain, nausea","diarrhea, vomiting",0.0312,0.5065,5.963,11,"abdominal pain, nausea -> diarrhea, vomiting"
+"fever, nausea","abdominal pain, vomiting",0.0321,0.3774,5.743,12,"fever, nausea -> abdominal pain, vomiting"
+"abdominal pain, vomiting","fever, nausea",0.0321,0.4878,5.743,13,"abdominal pain, vomiting -> fever, nausea"
+shortness of breath,chest pain,0.0441,0.3503,5.534,14,shortness of breath -> chest pain
+chest pain,shortness of breath,0.0441,0.6962,5.534,15,chest pain -> shortness of breath
+"abdominal pain, diarrhea","fever, nausea",0.0304,0.4634,5.456,16,"abdominal pain, diarrhea -> fever, nausea"
+"fever, nausea","abdominal pain, diarrhea",0.0304,0.3585,5.456,17,"fever, nausea -> abdominal pain, diarrhea"
+"diarrhea, fever, nausea",abdominal pain,0.0304,0.6786,5.293,18,"diarrhea, fever, nausea -> abdominal pain"
+muscle pain,"fever, headache",0.0545,0.6182,5.109,19,"muscle pain -> fever, headache"
+"fever, headache",muscle pain,0.0545,0.4503,5.109,20,"fever, headache -> muscle pain"
+"fever, vomiting","abdominal pain, nausea",0.0321,0.3125,5.065,21,"fever, vomiting -> abdominal pain, nausea"
+"abdominal pain, nausea","fever, vomiting",0.0321,0.5195,5.065,22,"abdominal pain, nausea -> fever, vomiting"
+"fever, nausea","headache, vomiting",0.0401,0.4717,4.989,23,"fever, nausea -> headache, vomiting"
+"headache, vomiting","fever, nausea",0.0401,0.4237,4.989,24,"headache, vomiting -> fever, nausea"
+"headache, nausea","fever, vomiting",0.0401,0.4902,4.779,25,"headache, nausea -> fever, vomiting"
+"fever, vomiting","headache, nausea",0.0401,0.3906,4.779,26,"fever, vomiting -> headache, nausea"
+"fever, nausea","diarrhea, vomiting",0.0345,0.4057,4.776,27,"fever, nausea -> diarrhea, vomiting"
+"diarrhea, vomiting","fever, nausea",0.0345,0.4057,4.776,28,"diarrhea, vomiting -> fever, nausea"
+"fever, vomiting","diarrhea, nausea",0.0345,0.3359,4.764,29,"fever, vomiting -> diarrhea, nausea"
+"diarrhea, nausea","fever, vomiting",0.0345,0.4886,4.764,30,"diarrhea, nausea -> fever, vomiting"
+"abdominal pain, fever, nausea",diarrhea,0.0304,0.7451,4.696,31,"abdominal pain, fever, nausea -> diarrhea"
+"diarrhea, nausea, vomiting",abdominal pain,0.0312,0.6,4.68,32,"diarrhea, nausea, vomiting -> abdominal pain"
+"abdominal pain, diarrhea, vomiting",nausea,0.0312,0.8298,4.644,33,"abdominal pain, diarrhea, vomiting -> nausea"
+abdominal pain,"diarrhea, nausea",0.0417,0.325,4.609,34,"abdominal pain -> diarrhea, nausea"
+"diarrhea, nausea",abdominal pain,0.0417,0.5909,4.609,35,"diarrhea, nausea -> abdominal pain"
+"fever, sores",rash,0.0312,0.6,4.594,36,"fever, sores -> rash"
+"fever, rash",muscle pain,0.0369,0.3932,4.461,37,"fever, rash -> muscle pain"
+muscle pain,"fever, rash",0.0369,0.4182,4.461,38,"muscle pain -> fever, rash"
+chills,"fever, headache",0.0361,0.5357,4.428,39,"chills -> fever, headache"
+joint pain,muscle pain,0.0321,0.3883,4.406,40,joint pain -> muscle pain
+muscle pain,joint pain,0.0321,0.3636,4.406,41,muscle pain -> joint pain
+"abdominal pain, fever, vomiting",nausea,0.0321,0.7692,4.305,42,"abdominal pain, fever, vomiting -> nausea"
+"fever, joint pain",rash,0.0329,0.5616,4.3,43,"fever, joint pain -> rash"
+"abdominal pain, nausea",diarrhea,0.0417,0.6753,4.257,44,"abdominal pain, nausea -> diarrhea"
+"diarrhea, fever",abdominal pain,0.0433,0.5455,4.255,45,"diarrhea, fever -> abdominal pain"
+abdominal pain,"diarrhea, fever",0.0433,0.3375,4.255,46,"abdominal pain -> diarrhea, fever"
+"fever, rash",joint pain,0.0329,0.3504,4.246,47,"fever, rash -> joint pain"
+joint pain,"fever, rash",0.0329,0.3981,4.246,48,"joint pain -> fever, rash"
+"abdominal pain, nausea, vomiting",diarrhea,0.0312,0.6724,4.238,49,"abdominal pain, nausea, vomiting -> diarrhea"
+"muscle pain, vomiting",headache,0.0312,0.8478,3.978,50,"muscle pain, vomiting -> headache"
+"abdominal pain, vomiting",nausea,0.0465,0.7073,3.958,51,"abdominal pain, vomiting -> nausea"
+"fever, muscle pain",rash,0.0369,0.5169,3.957,52,"fever, muscle pain -> rash"
+"diarrhea, fever, vomiting",nausea,0.0345,0.7049,3.945,53,"diarrhea, fever, vomiting -> nausea"
+"abdominal pain, diarrhea, fever",nausea,0.0304,0.7037,3.938,54,"abdominal pain, diarrhea, fever -> nausea"
+"abdominal pain, fever",diarrhea,0.0433,0.6136,3.868,55,"abdominal pain, fever -> diarrhea"
+"fever, headache, nausea",vomiting,0.0401,0.8197,3.86,56,"fever, headache, nausea -> vomiting"
+swollen lymph nodes,rash,0.0304,0.5,3.828,57,swollen lymph nodes -> rash
+"fever, nausea, vomiting",abdominal pain,0.0321,0.4819,3.759,58,"fever, nausea, vomiting -> abdominal pain"
+"abdominal pain, diarrhea","nausea, vomiting",0.0312,0.4756,3.757,59,"abdominal pain, diarrhea -> nausea, vomiting"
+abdominal pain,"fever, nausea",0.0409,0.3188,3.753,60,"abdominal pain -> fever, nausea"
+"fever, nausea",abdominal pain,0.0409,0.4811,3.753,61,"fever, nausea -> abdominal pain"
+"headache, vomiting",muscle pain,0.0312,0.3305,3.75,62,"headache, vomiting -> muscle pain"
+muscle pain,"headache, vomiting",0.0312,0.3545,3.75,63,"muscle pain -> headache, vomiting"
+"headache, vomiting",nausea,0.0633,0.6695,3.747,64,"headache, vomiting -> nausea"
+nausea,"headache, vomiting",0.0633,0.3543,3.747,65,"nausea -> headache, vomiting"
+"abdominal pain, fever, nausea",vomiting,0.0321,0.7843,3.694,66,"abdominal pain, fever, nausea -> vomiting"
+"fever, headache",joint pain,0.0369,0.3046,3.691,67,"fever, headache -> joint pain"
+joint pain,"fever, headache",0.0369,0.4466,3.691,68,"joint pain -> fever, headache"
+vomiting,"fever, nausea",0.0665,0.3132,3.688,69,"vomiting -> fever, nausea"
+"fever, nausea",vomiting,0.0665,0.783,3.688,70,"fever, nausea -> vomiting"
+"fever, headache, vomiting",nausea,0.0401,0.6579,3.682,71,"fever, headache, vomiting -> nausea"
+"headache, nausea",vomiting,0.0633,0.7745,3.648,72,"headache, nausea -> vomiting"
+muscle pain,"fever, vomiting",0.0329,0.3727,3.634,73,"muscle pain -> fever, vomiting"
+"fever, vomiting",muscle pain,0.0329,0.3203,3.634,74,"fever, vomiting -> muscle pain"
+"fever, vomiting",nausea,0.0665,0.6484,3.629,75,"fever, vomiting -> nausea"
+nausea,"fever, vomiting",0.0665,0.3722,3.629,76,"nausea -> fever, vomiting"
+"diarrhea, fever, nausea",vomiting,0.0345,0.7679,3.616,77,"diarrhea, fever, nausea -> vomiting"
+"abdominal pain, vomiting",diarrhea,0.0377,0.5732,3.613,78,"abdominal pain, vomiting -> diarrhea"
+loss of appetite,weight loss,0.0304,0.4318,3.593,79,loss of appetite -> weight loss
+"abdominal pain, fever","nausea, vomiting",0.0321,0.4545,3.59,80,"abdominal pain, fever -> nausea, vomiting"
+"fever, muscle pain",headache,0.0545,0.764,3.585,81,"fever, muscle pain -> headache"
+"abdominal pain, diarrhea",nausea,0.0417,0.6341,3.549,82,"abdominal pain, diarrhea -> nausea"
+"abdominal pain, nausea",vomiting,0.0465,0.7532,3.547,83,"abdominal pain, nausea -> vomiting"
+"abdominal pain, diarrhea, nausea",vomiting,0.0312,0.75,3.532,84,"abdominal pain, diarrhea, nausea -> vomiting"
+rash,muscle pain,0.0401,0.3067,3.48,85,rash -> muscle pain
+muscle pain,rash,0.0401,0.4545,3.48,86,muscle pain -> rash
+"diarrhea, nausea",vomiting,0.0521,0.7386,3.479,87,"diarrhea, nausea -> vomiting"
+"diarrhea, vomiting",abdominal pain,0.0377,0.4434,3.458,88,"diarrhea, vomiting -> abdominal pain"
+"diarrhea, vomiting",nausea,0.0521,0.6132,3.432,89,"diarrhea, vomiting -> nausea"
+"diarrhea, fever","nausea, vomiting",0.0345,0.4343,3.431,90,"diarrhea, fever -> nausea, vomiting"
+joint pain,rash,0.0369,0.4466,3.419,91,joint pain -> rash
+constipation,diarrhea,0.0353,0.5366,3.382,92,constipation -> diarrhea
+vomiting,nausea,0.1266,0.5962,3.337,93,vomiting -> nausea
+nausea,vomiting,0.1266,0.7085,3.337,94,nausea -> vomiting
+"fever, nausea",diarrhea,0.0449,0.5283,3.33,95,"fever, nausea -> diarrhea"
+cough,shortness of breath,0.0553,0.4182,3.324,96,cough -> shortness of breath
+shortness of breath,cough,0.0553,0.4395,3.324,97,shortness of breath -> cough
+"chills, headache",fever,0.0361,0.9782999999999999,3.3,98,"chills, headache -> fever"
+muscle pain,headache,0.0617,0.7,3.284,99,muscle pain -> headache
+"fever, nausea, vomiting",diarrhea,0.0345,0.5181,3.265,100,"fever, nausea, vomiting -> diarrhea"
+"abdominal pain, fever",nausea,0.0409,0.5795,3.243,101,"abdominal pain, fever -> nausea"
+diarrhea,abdominal pain,0.06569999999999999,0.4141,3.23,102,diarrhea -> abdominal pain
+abdominal pain,diarrhea,0.06569999999999999,0.5125,3.23,103,abdominal pain -> diarrhea
+"fatigue, vomiting",nausea,0.0321,0.5714,3.198,104,"fatigue, vomiting -> nausea"
+"fatigue, nausea",vomiting,0.0321,0.678,3.193,105,"fatigue, nausea -> vomiting"
+"fever, vomiting",abdominal pain,0.0417,0.4062,3.169,106,"fever, vomiting -> abdominal pain"
+abdominal pain,"fever, vomiting",0.0417,0.325,3.169,107,"abdominal pain -> fever, vomiting"
+"diarrhea, fever",nausea,0.0449,0.5657,3.166,108,"diarrhea, fever -> nausea"
+"fever, rash",sores,0.0312,0.3333,3.152,109,"fever, rash -> sores"
+"diarrhea, headache",vomiting,0.0329,0.6613,3.114,110,"diarrhea, headache -> vomiting"
+"headache, rash",fever,0.0481,0.9231,3.114,111,"headache, rash -> fever"
+"muscle pain, rash",fever,0.0369,0.92,3.103,112,"muscle pain, rash -> fever"
+loss of appetite,fatigue,0.0425,0.6022999999999999,3.068,113,loss of appetite -> fatigue
+rash,"fever, headache",0.0481,0.3681,3.042,114,"rash -> fever, headache"
+"fever, headache",rash,0.0481,0.3974,3.042,115,"fever, headache -> rash"
+"fatigue, vomiting",headache,0.0361,0.6429,3.016,116,"fatigue, vomiting -> headache"
+"joint pain, rash",fever,0.0329,0.8913,3.006,117,"joint pain, rash -> fever"
+"rash, vomiting",fever,0.0329,0.8913,3.006,118,"rash, vomiting -> fever"
+"muscle pain, vomiting",fever,0.0329,0.8913,3.006,119,"muscle pain, vomiting -> fever"
+diarrhea,"fever, vomiting",0.0489,0.3081,3.004,120,"diarrhea -> fever, vomiting"
+"fever, vomiting",diarrhea,0.0489,0.4766,3.004,121,"fever, vomiting -> diarrhea"
+"headache, muscle pain",fever,0.0545,0.8831,2.979,122,"headache, muscle pain -> fever"
+"fever, joint pain",headache,0.0369,0.6301,2.956,123,"fever, joint pain -> headache"
+"chills, fever",headache,0.0361,0.625,2.932,124,"chills, fever -> headache"
+"diarrhea, fever",vomiting,0.0489,0.6162,2.902,125,"diarrhea, fever -> vomiting"
+sores,rash,0.0401,0.3788,2.9,126,sores -> rash
+rash,sores,0.0401,0.3067,2.9,127,rash -> sores
+chills,fever,0.0577,0.8571,2.891,128,chills -> fever
+swollen lymph nodes,fever,0.0521,0.8552999999999999,2.885,129,swollen lymph nodes -> fever
+"cough, headache",fever,0.0361,0.8491,2.864,130,"cough, headache -> fever"
+abdominal pain,"nausea, vomiting",0.0465,0.3625,2.863,131,"abdominal pain -> nausea, vomiting"
+"nausea, vomiting",abdominal pain,0.0465,0.3671,2.863,132,"nausea, vomiting -> abdominal pain"
+sores,itching,0.0337,0.3182,2.857,133,sores -> itching
+itching,sores,0.0337,0.3022,2.857,134,itching -> sores
+"fever, nausea, vomiting",headache,0.0401,0.6024,2.826,135,"fever, nausea, vomiting -> headache"
+"fever, vomiting",headache,0.0609,0.5938,2.786,136,"fever, vomiting -> headache"
+"abdominal pain, fever",vomiting,0.0417,0.5909,2.783,137,"abdominal pain, fever -> vomiting"
+joint pain,headache,0.0481,0.5825,2.733,138,joint pain -> headache
+muscle pain,fever,0.0713,0.8091,2.729,139,muscle pain -> fever
+"fatigue, fever",headache,0.0513,0.5766,2.705,140,"fatigue, fever -> headache"
+"fever, nausea",headache,0.0489,0.5755,2.7,141,"fever, nausea -> headache"
+"abdominal pain, diarrhea",vomiting,0.0377,0.5732,2.699,142,"abdominal pain, diarrhea -> vomiting"
+abdominal pain,nausea,0.0617,0.4812,2.693,143,abdominal pain -> nausea
+nausea,abdominal pain,0.0617,0.3453,2.693,144,nausea -> abdominal pain
+"abdominal pain, headache",fever,0.0337,0.7925,2.673,145,"abdominal pain, headache -> fever"
+"fatigue, rash",fever,0.0304,0.7917,2.67,146,"fatigue, rash -> fever"
+"fatigue, fever",cough,0.0312,0.3514,2.657,147,"fatigue, fever -> cough"
+itching,rash,0.0385,0.3453,2.644,148,itching -> rash
+"rash, sores",fever,0.0312,0.78,2.631,149,"rash, sores -> fever"
+"fatigue, fever",rash,0.0304,0.3423,2.621,150,"fatigue, fever -> rash"
+"fever, headache","nausea, vomiting",0.0401,0.3311,2.615,151,"fever, headache -> nausea, vomiting"
+"nausea, vomiting","fever, headache",0.0401,0.3165,2.615,152,"nausea, vomiting -> fever, headache"
+diarrhea,"nausea, vomiting",0.0521,0.3283,2.593,153,"diarrhea -> nausea, vomiting"
+"nausea, vomiting",diarrhea,0.0521,0.4114,2.593,154,"nausea, vomiting -> diarrhea"
+"headache, joint pain",fever,0.0369,0.7667,2.586,155,"headache, joint pain -> fever"
+chills,headache,0.0369,0.5476,2.569,156,chills -> headache
+"diarrhea, headache",fever,0.0377,0.7581,2.557,157,"diarrhea, headache -> fever"
+vomiting,diarrhea,0.0849,0.4,2.521,158,vomiting -> diarrhea
+diarrhea,vomiting,0.0849,0.5354,2.521,159,diarrhea -> vomiting
+diarrhea,nausea,0.07049999999999999,0.4444,2.487,160,diarrhea -> nausea
+nausea,diarrhea,0.07049999999999999,0.3946,2.487,161,nausea -> diarrhea
+"abdominal pain, diarrhea, nausea",fever,0.0304,0.7308,2.465,162,"abdominal pain, diarrhea, nausea -> fever"
+"fever, vomiting",rash,0.0329,0.3203,2.452,163,"fever, vomiting -> rash"
+fever,rash,0.09379999999999999,0.3162,2.421,164,fever -> rash
+rash,fever,0.09379999999999999,0.7178,2.421,165,rash -> fever
+vomiting,abdominal pain,0.06569999999999999,0.3094,2.414,166,vomiting -> abdominal pain
+abdominal pain,vomiting,0.06569999999999999,0.5125,2.414,167,abdominal pain -> vomiting
+"fever, rash",headache,0.0481,0.5128,2.406,168,"fever, rash -> headache"
+joint pain,fever,0.0585,0.7087,2.391,169,joint pain -> fever
+"headache, muscle pain",vomiting,0.0312,0.5065,2.385,170,"headache, muscle pain -> vomiting"
+"cough, fever",headache,0.0361,0.5056,2.372,171,"cough, fever -> headache"
+"fever, headache",vomiting,0.0609,0.5033,2.37,172,"fever, headache -> vomiting"
+"nausea, vomiting",headache,0.0633,0.5,2.346,173,"nausea, vomiting -> headache"
+"abdominal pain, nausea, vomiting",fever,0.0321,0.6897,2.326,174,"abdominal pain, nausea, vomiting -> fever"
+"cough, fatigue",fever,0.0312,0.6842,2.308,175,"cough, fatigue -> fever"
+loss of appetite,fever,0.0473,0.6705,2.261,176,loss of appetite -> fever
+"fever, headache",nausea,0.0489,0.404,2.261,177,"fever, headache -> nausea"
+loss of appetite,vomiting,0.0337,0.4773,2.248,178,loss of appetite -> vomiting
+"abdominal pain, fever",headache,0.0337,0.4773,2.239,179,"abdominal pain, fever -> headache"
+"abdominal pain, nausea",fever,0.0409,0.6623,2.234,180,"abdominal pain, nausea -> fever"
+"cough, fever",fatigue,0.0312,0.4382,2.232,181,"cough, fever -> fatigue"
+dizziness,headache,0.0393,0.4757,2.232,182,dizziness -> headache
+"diarrhea, nausea, vomiting",fever,0.0345,0.6615,2.231,183,"diarrhea, nausea, vomiting -> fever"
+"diarrhea, fever",headache,0.0377,0.4747,2.227,184,"diarrhea, fever -> headache"
+"abdominal pain, diarrhea",fever,0.0433,0.6585,2.221,185,"abdominal pain, diarrhea -> fever"
+"headache, vomiting",diarrhea,0.0329,0.3475,2.19,186,"headache, vomiting -> diarrhea"
+"headache, vomiting",fever,0.0609,0.6441,2.172,187,"headache, vomiting -> fever"
+"fever, muscle pain",vomiting,0.0329,0.4607,2.17,188,"fever, muscle pain -> vomiting"
+"fever, headache",fatigue,0.0513,0.4238,2.159,189,"fever, headache -> fatigue"
+"diarrhea, nausea",fever,0.0449,0.6364,2.146,190,"diarrhea, nausea -> fever"
+nausea,headache,0.08169999999999999,0.4574,2.146,191,nausea -> headache
+headache,nausea,0.08169999999999999,0.3835,2.146,192,headache -> nausea
+shortness of breath,fatigue,0.0529,0.4204,2.141,193,shortness of breath -> fatigue
+"abdominal pain, vomiting",fever,0.0417,0.6341,2.139,194,"abdominal pain, vomiting -> fever"
+"headache, nausea, vomiting",fever,0.0401,0.6329,2.135,195,"headache, nausea, vomiting -> fever"
+"fatigue, headache",fever,0.0513,0.6214,2.096,196,"fatigue, headache -> fever"
+headache,vomiting,0.0946,0.4436,2.089,197,headache -> vomiting
+vomiting,headache,0.0946,0.4453,2.089,198,vomiting -> headache
+"fatigue, vomiting",fever,0.0345,0.6143,2.072,199,"fatigue, vomiting -> fever"
+"fatigue, headache",vomiting,0.0361,0.4369,2.058,200,"fatigue, headache -> vomiting"
+"headache, nausea",fever,0.0489,0.598,2.017,201,"headache, nausea -> fever"
+weight loss,fatigue,0.0473,0.3933,2.004,202,weight loss -> fatigue
+muscle pain,fatigue,0.0345,0.3909,1.991,203,muscle pain -> fatigue
+muscle pain,nausea,0.0312,0.3545,1.984,204,muscle pain -> nausea
+dizziness,fatigue,0.0321,0.3883,1.978,205,dizziness -> fatigue
+fatigue,headache,0.0825,0.4204,1.972,206,fatigue -> headache
+headache,fatigue,0.0825,0.3872,1.972,207,headache -> fatigue
+muscle pain,vomiting,0.0369,0.4182,1.969,208,muscle pain -> vomiting
+"fever, headache",diarrhea,0.0377,0.3113,1.962,209,"fever, headache -> diarrhea"
+"headache, vomiting",fatigue,0.0361,0.3814,1.943,210,"headache, vomiting -> fatigue"
+"diarrhea, vomiting",fever,0.0489,0.5755,1.941,211,"diarrhea, vomiting -> fever"
+joint pain,fatigue,0.0312,0.3786,1.929,212,joint pain -> fatigue
+headache,fever,0.121,0.5677,1.915,213,headache -> fever
+fever,headache,0.121,0.4081,1.915,214,fever -> headache
+rash,headache,0.0521,0.3988,1.871,215,rash -> headache
+abdominal pain,fever,0.07049999999999999,0.55,1.855,216,abdominal pain -> fever
+"fatigue, fever",vomiting,0.0345,0.3874,1.824,217,"fatigue, fever -> vomiting"
+cough,fever,0.0713,0.5394,1.819,218,cough -> fever
+"diarrhea, vomiting",headache,0.0329,0.3868,1.815,219,"diarrhea, vomiting -> headache"
+"nausea, vomiting",fever,0.0665,0.5253,1.772,220,"nausea, vomiting -> fever"
+cough,fatigue,0.0457,0.3455,1.76,221,cough -> fatigue
+sores,fatigue,0.0361,0.3409,1.737,222,sores -> fatigue
+"fever, vomiting",fatigue,0.0345,0.3359,1.711,223,"fever, vomiting -> fatigue"
+diarrhea,fever,0.0793,0.5,1.686,224,diarrhea -> fever
+sores,fever,0.0521,0.4924,1.661,225,sores -> fever
+"fever, rash",fatigue,0.0304,0.3248,1.654,226,"fever, rash -> fatigue"
+"fever, rash",vomiting,0.0329,0.3504,1.65,227,"fever, rash -> vomiting"
+vomiting,fever,0.1026,0.483,1.629,228,vomiting -> fever
+fever,vomiting,0.1026,0.3459,1.629,229,fever -> vomiting
+nausea,fever,0.0849,0.4753,1.603,230,nausea -> fever
+abdominal pain,headache,0.0425,0.3312,1.554,231,abdominal pain -> headache
+fatigue,fever,0.08890000000000001,0.4531,1.528,232,fatigue -> fever
+fever,fatigue,0.08890000000000001,0.3,1.528,233,fever -> fatigue
+cough,headache,0.0425,0.3212,1.507,234,cough -> headache
+diarrhea,headache,0.0497,0.3131,1.469,235,diarrhea -> headache
+shortness of breath,fever,0.0465,0.3694,1.246,236,shortness of breath -> fever

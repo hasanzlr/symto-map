@@ -1,0 +1,13 @@
+﻿stage,category,metric_value,detail
+1. Raw Wikidata Pairs,Data Wrangling,11812,SPARQL P780 raw rows
+2. Raw NHS Conditions,Data Wrangling,640,566/640 pages with symptom text
+3. Raw MedlinePlus Topics,Data Wrangling,1017,XML parsed & filtered
+4. Final Clean Diseases,Data Reduction,1248,"After dedup, STOP filter & min-2 threshold"
+5. Final Clean Symptoms,Data Reduction,193,Canonicalized & >=5 diseases threshold
+6. Oladoc Doctors (Raw),Data Wrangling,8133,"JSON-LD parsed from 1,581 pages"
+7. Oladoc Doctors (Dedup),Data Wrangling,8133,Removed 0 exact duplicates
+8. Missing Fee Records,Missing Data,558,Flagged + imputed via specialty median
+9. IQR Fee Outliers,Outlier Detection,275,"Q1=1250, Q3=2500, Upper Fence=4375 PKR"
+10. Chi-Square Significant Symptoms,Statistical Tests,126,126/193 symptoms p < 0.05 vs clusters
+11. Pearson r (Doctors vs Specialties),Statistical Tests,0.827,p = 1.62e-10
+12. Pearson r (Doctors vs Median Fee),Statistical Tests,0.733,p = 1.69e-07

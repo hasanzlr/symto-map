@@ -1,0 +1,626 @@
+﻿symptom_a,symptom_b,shared_diseases,is_diagonal
+fever,fever,0,1
+fever,headache,151,0
+fever,vomiting,128,0
+fever,fatigue,111,0
+fever,nausea,106,0
+fever,diarrhea,99,0
+fever,swelling,63,0
+fever,cough,89,0
+fever,rash,117,0
+fever,abdominal pain,88,0
+fever,shortness of breath,58,0
+fever,weight loss,45,0
+fever,itching,42,0
+fever,sores,65,0
+fever,bleeding,39,0
+fever,muscle pain,89,0
+fever,dizziness,20,0
+fever,joint pain,73,0
+fever,anxiety,9,0
+fever,weakness,28,0
+fever,depression,11,0
+fever,loss of appetite,59,0
+fever,chills,72,0
+fever,constipation,19,0
+fever,seizures,24,0
+headache,fever,151,0
+headache,headache,0,1
+headache,vomiting,118,0
+headache,fatigue,103,0
+headache,nausea,102,0
+headache,diarrhea,62,0
+headache,swelling,30,0
+headache,cough,53,0
+headache,rash,65,0
+headache,abdominal pain,53,0
+headache,shortness of breath,36,0
+headache,weight loss,19,0
+headache,itching,24,0
+headache,sores,34,0
+headache,bleeding,35,0
+headache,muscle pain,77,0
+headache,dizziness,49,0
+headache,joint pain,60,0
+headache,anxiety,17,0
+headache,weakness,35,0
+headache,depression,18,0
+headache,loss of appetite,32,0
+headache,chills,46,0
+headache,constipation,15,0
+headache,seizures,36,0
+vomiting,fever,128,0
+vomiting,headache,118,0
+vomiting,vomiting,0,1
+vomiting,fatigue,70,0
+vomiting,nausea,158,0
+vomiting,diarrhea,106,0
+vomiting,swelling,25,0
+vomiting,cough,45,0
+vomiting,rash,46,0
+vomiting,abdominal pain,82,0
+vomiting,shortness of breath,32,0
+vomiting,weight loss,32,0
+vomiting,itching,23,0
+vomiting,sores,18,0
+vomiting,bleeding,26,0
+vomiting,muscle pain,46,0
+vomiting,dizziness,29,0
+vomiting,joint pain,30,0
+vomiting,anxiety,12,0
+vomiting,weakness,21,0
+vomiting,depression,11,0
+vomiting,loss of appetite,42,0
+vomiting,chills,37,0
+vomiting,constipation,27,0
+vomiting,seizures,36,0
+fatigue,fever,111,0
+fatigue,headache,103,0
+fatigue,vomiting,70,0
+fatigue,fatigue,0,1
+fatigue,nausea,59,0
+fatigue,diarrhea,49,0
+fatigue,swelling,49,0
+fatigue,cough,57,0
+fatigue,rash,48,0
+fatigue,abdominal pain,46,0
+fatigue,shortness of breath,66,0
+fatigue,weight loss,59,0
+fatigue,itching,33,0
+fatigue,sores,45,0
+fatigue,bleeding,35,0
+fatigue,muscle pain,43,0
+fatigue,dizziness,40,0
+fatigue,joint pain,39,0
+fatigue,anxiety,20,0
+fatigue,weakness,37,0
+fatigue,depression,31,0
+fatigue,loss of appetite,53,0
+fatigue,chills,25,0
+fatigue,constipation,24,0
+fatigue,seizures,17,0
+nausea,fever,106,0
+nausea,headache,102,0
+nausea,vomiting,158,0
+nausea,fatigue,59,0
+nausea,nausea,0,1
+nausea,diarrhea,88,0
+nausea,swelling,21,0
+nausea,cough,30,0
+nausea,rash,34,0
+nausea,abdominal pain,77,0
+nausea,shortness of breath,29,0
+nausea,weight loss,22,0
+nausea,itching,17,0
+nausea,sores,13,0
+nausea,bleeding,22,0
+nausea,muscle pain,39,0
+nausea,dizziness,31,0
+nausea,joint pain,25,0
+nausea,anxiety,13,0
+nausea,weakness,18,0
+nausea,depression,10,0
+nausea,loss of appetite,31,0
+nausea,chills,25,0
+nausea,constipation,22,0
+nausea,seizures,23,0
+diarrhea,fever,99,0
+diarrhea,headache,62,0
+diarrhea,vomiting,106,0
+diarrhea,fatigue,49,0
+diarrhea,nausea,88,0
+diarrhea,diarrhea,0,1
+diarrhea,swelling,20,0
+diarrhea,cough,37,0
+diarrhea,rash,44,0
+diarrhea,abdominal pain,82,0
+diarrhea,shortness of breath,33,0
+diarrhea,weight loss,37,0
+diarrhea,itching,21,0
+diarrhea,sores,19,0
+diarrhea,bleeding,27,0
+diarrhea,muscle pain,37,0
+diarrhea,dizziness,10,0
+diarrhea,joint pain,24,0
+diarrhea,anxiety,4,0
+diarrhea,weakness,8,0
+diarrhea,depression,5,0
+diarrhea,loss of appetite,29,0
+diarrhea,chills,23,0
+diarrhea,constipation,44,0
+diarrhea,seizures,5,0
+swelling,fever,63,0
+swelling,headache,30,0
+swelling,vomiting,25,0
+swelling,fatigue,49,0
+swelling,nausea,21,0
+swelling,diarrhea,20,0
+swelling,swelling,0,1
+swelling,cough,35,0
+swelling,rash,36,0
+swelling,abdominal pain,23,0
+swelling,shortness of breath,42,0
+swelling,weight loss,30,0
+swelling,itching,38,0
+swelling,sores,29,0
+swelling,bleeding,26,0
+swelling,muscle pain,15,0
+swelling,dizziness,14,0
+swelling,joint pain,27,0
+swelling,anxiety,5,0
+swelling,weakness,23,0
+swelling,depression,9,0
+swelling,loss of appetite,17,0
+swelling,chills,8,0
+swelling,constipation,15,0
+swelling,seizures,8,0
+cough,fever,89,0
+cough,headache,53,0
+cough,vomiting,45,0
+cough,fatigue,57,0
+cough,nausea,30,0
+cough,diarrhea,37,0
+cough,swelling,35,0
+cough,cough,0,1
+cough,rash,29,0
+cough,abdominal pain,22,0
+cough,shortness of breath,69,0
+cough,weight loss,29,0
+cough,itching,15,0
+cough,sores,31,0
+cough,bleeding,13,0
+cough,muscle pain,26,0
+cough,dizziness,11,0
+cough,joint pain,15,0
+cough,anxiety,6,0
+cough,weakness,20,0
+cough,depression,7,0
+cough,loss of appetite,22,0
+cough,chills,28,0
+cough,constipation,12,0
+cough,seizures,9,0
+rash,fever,117,0
+rash,headache,65,0
+rash,vomiting,46,0
+rash,fatigue,48,0
+rash,nausea,34,0
+rash,diarrhea,44,0
+rash,swelling,36,0
+rash,cough,29,0
+rash,rash,0,1
+rash,abdominal pain,31,0
+rash,shortness of breath,18,0
+rash,weight loss,16,0
+rash,itching,48,0
+rash,sores,50,0
+rash,bleeding,19,0
+rash,muscle pain,50,0
+rash,dizziness,7,0
+rash,joint pain,46,0
+rash,anxiety,3,0
+rash,weakness,6,0
+rash,depression,4,0
+rash,loss of appetite,18,0
+rash,chills,30,0
+rash,constipation,12,0
+rash,seizures,5,0
+abdominal pain,fever,88,0
+abdominal pain,headache,53,0
+abdominal pain,vomiting,82,0
+abdominal pain,fatigue,46,0
+abdominal pain,nausea,77,0
+abdominal pain,diarrhea,82,0
+abdominal pain,swelling,23,0
+abdominal pain,cough,22,0
+abdominal pain,rash,31,0
+abdominal pain,abdominal pain,0,1
+abdominal pain,shortness of breath,22,0
+abdominal pain,weight loss,34,0
+abdominal pain,itching,21,0
+abdominal pain,sores,17,0
+abdominal pain,bleeding,23,0
+abdominal pain,muscle pain,31,0
+abdominal pain,dizziness,10,0
+abdominal pain,joint pain,27,0
+abdominal pain,anxiety,9,0
+abdominal pain,weakness,9,0
+abdominal pain,depression,9,0
+abdominal pain,loss of appetite,30,0
+abdominal pain,chills,18,0
+abdominal pain,constipation,30,0
+abdominal pain,seizures,4,0
+shortness of breath,fever,58,0
+shortness of breath,headache,36,0
+shortness of breath,vomiting,32,0
+shortness of breath,fatigue,66,0
+shortness of breath,nausea,29,0
+shortness of breath,diarrhea,33,0
+shortness of breath,swelling,42,0
+shortness of breath,cough,69,0
+shortness of breath,rash,18,0
+shortness of breath,abdominal pain,22,0
+shortness of breath,shortness of breath,0,1
+shortness of breath,weight loss,32,0
+shortness of breath,itching,13,0
+shortness of breath,sores,18,0
+shortness of breath,bleeding,17,0
+shortness of breath,muscle pain,17,0
+shortness of breath,dizziness,34,0
+shortness of breath,joint pain,14,0
+shortness of breath,anxiety,10,0
+shortness of breath,weakness,25,0
+shortness of breath,depression,9,0
+shortness of breath,loss of appetite,15,0
+shortness of breath,chills,15,0
+shortness of breath,constipation,14,0
+shortness of breath,seizures,12,0
+weight loss,fever,45,0
+weight loss,headache,19,0
+weight loss,vomiting,32,0
+weight loss,fatigue,59,0
+weight loss,nausea,22,0
+weight loss,diarrhea,37,0
+weight loss,swelling,30,0
+weight loss,cough,29,0
+weight loss,rash,16,0
+weight loss,abdominal pain,34,0
+weight loss,shortness of breath,32,0
+weight loss,weight loss,0,1
+weight loss,itching,18,0
+weight loss,sores,14,0
+weight loss,bleeding,16,0
+weight loss,muscle pain,7,0
+weight loss,dizziness,9,0
+weight loss,joint pain,16,0
+weight loss,anxiety,14,0
+weight loss,weakness,19,0
+weight loss,depression,17,0
+weight loss,loss of appetite,38,0
+weight loss,chills,7,0
+weight loss,constipation,17,0
+weight loss,seizures,5,0
+itching,fever,42,0
+itching,headache,24,0
+itching,vomiting,23,0
+itching,fatigue,33,0
+itching,nausea,17,0
+itching,diarrhea,21,0
+itching,swelling,38,0
+itching,cough,15,0
+itching,rash,48,0
+itching,abdominal pain,21,0
+itching,shortness of breath,13,0
+itching,weight loss,18,0
+itching,itching,0,1
+itching,sores,42,0
+itching,bleeding,20,0
+itching,muscle pain,10,0
+itching,dizziness,7,0
+itching,joint pain,19,0
+itching,anxiety,4,0
+itching,weakness,2,0
+itching,depression,5,0
+itching,loss of appetite,13,0
+itching,chills,3,0
+itching,constipation,11,0
+itching,seizures,3,0
+sores,fever,65,0
+sores,headache,34,0
+sores,vomiting,18,0
+sores,fatigue,45,0
+sores,nausea,13,0
+sores,diarrhea,19,0
+sores,swelling,29,0
+sores,cough,31,0
+sores,rash,50,0
+sores,abdominal pain,17,0
+sores,shortness of breath,18,0
+sores,weight loss,14,0
+sores,itching,42,0
+sores,sores,0,1
+sores,bleeding,22,0
+sores,muscle pain,17,0
+sores,dizziness,5,0
+sores,joint pain,20,0
+sores,anxiety,7,0
+sores,weakness,7,0
+sores,depression,11,0
+sores,loss of appetite,13,0
+sores,chills,11,0
+sores,constipation,7,0
+sores,seizures,3,0
+bleeding,fever,39,0
+bleeding,headache,35,0
+bleeding,vomiting,26,0
+bleeding,fatigue,35,0
+bleeding,nausea,22,0
+bleeding,diarrhea,27,0
+bleeding,swelling,26,0
+bleeding,cough,13,0
+bleeding,rash,19,0
+bleeding,abdominal pain,23,0
+bleeding,shortness of breath,17,0
+bleeding,weight loss,16,0
+bleeding,itching,20,0
+bleeding,sores,22,0
+bleeding,bleeding,0,1
+bleeding,muscle pain,15,0
+bleeding,dizziness,13,0
+bleeding,joint pain,20,0
+bleeding,anxiety,2,0
+bleeding,weakness,12,0
+bleeding,depression,3,0
+bleeding,loss of appetite,13,0
+bleeding,chills,8,0
+bleeding,constipation,10,0
+bleeding,seizures,7,0
+muscle pain,fever,89,0
+muscle pain,headache,77,0
+muscle pain,vomiting,46,0
+muscle pain,fatigue,43,0
+muscle pain,nausea,39,0
+muscle pain,diarrhea,37,0
+muscle pain,swelling,15,0
+muscle pain,cough,26,0
+muscle pain,rash,50,0
+muscle pain,abdominal pain,31,0
+muscle pain,shortness of breath,17,0
+muscle pain,weight loss,7,0
+muscle pain,itching,10,0
+muscle pain,sores,17,0
+muscle pain,bleeding,15,0
+muscle pain,muscle pain,0,1
+muscle pain,dizziness,9,0
+muscle pain,joint pain,40,0
+muscle pain,anxiety,4,0
+muscle pain,weakness,8,0
+muscle pain,depression,6,0
+muscle pain,loss of appetite,14,0
+muscle pain,chills,34,0
+muscle pain,constipation,10,0
+muscle pain,seizures,7,0
+dizziness,fever,20,0
+dizziness,headache,49,0
+dizziness,vomiting,29,0
+dizziness,fatigue,40,0
+dizziness,nausea,31,0
+dizziness,diarrhea,10,0
+dizziness,swelling,14,0
+dizziness,cough,11,0
+dizziness,rash,7,0
+dizziness,abdominal pain,10,0
+dizziness,shortness of breath,34,0
+dizziness,weight loss,9,0
+dizziness,itching,7,0
+dizziness,sores,5,0
+dizziness,bleeding,13,0
+dizziness,muscle pain,9,0
+dizziness,dizziness,0,1
+dizziness,joint pain,12,0
+dizziness,anxiety,15,0
+dizziness,weakness,23,0
+dizziness,depression,14,0
+dizziness,loss of appetite,8,0
+dizziness,chills,6,0
+dizziness,constipation,6,0
+dizziness,seizures,17,0
+joint pain,fever,73,0
+joint pain,headache,60,0
+joint pain,vomiting,30,0
+joint pain,fatigue,39,0
+joint pain,nausea,25,0
+joint pain,diarrhea,24,0
+joint pain,swelling,27,0
+joint pain,cough,15,0
+joint pain,rash,46,0
+joint pain,abdominal pain,27,0
+joint pain,shortness of breath,14,0
+joint pain,weight loss,16,0
+joint pain,itching,19,0
+joint pain,sores,20,0
+joint pain,bleeding,20,0
+joint pain,muscle pain,40,0
+joint pain,dizziness,12,0
+joint pain,joint pain,0,1
+joint pain,anxiety,7,0
+joint pain,weakness,6,0
+joint pain,depression,8,0
+joint pain,loss of appetite,16,0
+joint pain,chills,21,0
+joint pain,constipation,11,0
+joint pain,seizures,4,0
+anxiety,fever,9,0
+anxiety,headache,17,0
+anxiety,vomiting,12,0
+anxiety,fatigue,20,0
+anxiety,nausea,13,0
+anxiety,diarrhea,4,0
+anxiety,swelling,5,0
+anxiety,cough,6,0
+anxiety,rash,3,0
+anxiety,abdominal pain,9,0
+anxiety,shortness of breath,10,0
+anxiety,weight loss,14,0
+anxiety,itching,4,0
+anxiety,sores,7,0
+anxiety,bleeding,2,0
+anxiety,muscle pain,4,0
+anxiety,dizziness,15,0
+anxiety,joint pain,7,0
+anxiety,anxiety,0,1
+anxiety,weakness,6,0
+anxiety,depression,59,0
+anxiety,loss of appetite,4,0
+anxiety,chills,1,0
+anxiety,constipation,5,0
+anxiety,seizures,7,0
+weakness,fever,28,0
+weakness,headache,35,0
+weakness,vomiting,21,0
+weakness,fatigue,37,0
+weakness,nausea,18,0
+weakness,diarrhea,8,0
+weakness,swelling,23,0
+weakness,cough,20,0
+weakness,rash,6,0
+weakness,abdominal pain,9,0
+weakness,shortness of breath,25,0
+weakness,weight loss,19,0
+weakness,itching,2,0
+weakness,sores,7,0
+weakness,bleeding,12,0
+weakness,muscle pain,8,0
+weakness,dizziness,23,0
+weakness,joint pain,6,0
+weakness,anxiety,6,0
+weakness,weakness,0,1
+weakness,depression,7,0
+weakness,loss of appetite,10,0
+weakness,chills,5,0
+weakness,constipation,6,0
+weakness,seizures,14,0
+depression,fever,11,0
+depression,headache,18,0
+depression,vomiting,11,0
+depression,fatigue,31,0
+depression,nausea,10,0
+depression,diarrhea,5,0
+depression,swelling,9,0
+depression,cough,7,0
+depression,rash,4,0
+depression,abdominal pain,9,0
+depression,shortness of breath,9,0
+depression,weight loss,17,0
+depression,itching,5,0
+depression,sores,11,0
+depression,bleeding,3,0
+depression,muscle pain,6,0
+depression,dizziness,14,0
+depression,joint pain,8,0
+depression,anxiety,59,0
+depression,weakness,7,0
+depression,depression,0,1
+depression,loss of appetite,9,0
+depression,chills,1,0
+depression,constipation,7,0
+depression,seizures,7,0
+loss of appetite,fever,59,0
+loss of appetite,headache,32,0
+loss of appetite,vomiting,42,0
+loss of appetite,fatigue,53,0
+loss of appetite,nausea,31,0
+loss of appetite,diarrhea,29,0
+loss of appetite,swelling,17,0
+loss of appetite,cough,22,0
+loss of appetite,rash,18,0
+loss of appetite,abdominal pain,30,0
+loss of appetite,shortness of breath,15,0
+loss of appetite,weight loss,38,0
+loss of appetite,itching,13,0
+loss of appetite,sores,13,0
+loss of appetite,bleeding,13,0
+loss of appetite,muscle pain,14,0
+loss of appetite,dizziness,8,0
+loss of appetite,joint pain,16,0
+loss of appetite,anxiety,4,0
+loss of appetite,weakness,10,0
+loss of appetite,depression,9,0
+loss of appetite,loss of appetite,0,1
+loss of appetite,chills,9,0
+loss of appetite,constipation,11,0
+loss of appetite,seizures,5,0
+chills,fever,72,0
+chills,headache,46,0
+chills,vomiting,37,0
+chills,fatigue,25,0
+chills,nausea,25,0
+chills,diarrhea,23,0
+chills,swelling,8,0
+chills,cough,28,0
+chills,rash,30,0
+chills,abdominal pain,18,0
+chills,shortness of breath,15,0
+chills,weight loss,7,0
+chills,itching,3,0
+chills,sores,11,0
+chills,bleeding,8,0
+chills,muscle pain,34,0
+chills,dizziness,6,0
+chills,joint pain,21,0
+chills,anxiety,1,0
+chills,weakness,5,0
+chills,depression,1,0
+chills,loss of appetite,9,0
+chills,chills,0,1
+chills,constipation,6,0
+chills,seizures,3,0
+constipation,fever,19,0
+constipation,headache,15,0
+constipation,vomiting,27,0
+constipation,fatigue,24,0
+constipation,nausea,22,0
+constipation,diarrhea,44,0
+constipation,swelling,15,0
+constipation,cough,12,0
+constipation,rash,12,0
+constipation,abdominal pain,30,0
+constipation,shortness of breath,14,0
+constipation,weight loss,17,0
+constipation,itching,11,0
+constipation,sores,7,0
+constipation,bleeding,10,0
+constipation,muscle pain,10,0
+constipation,dizziness,6,0
+constipation,joint pain,11,0
+constipation,anxiety,5,0
+constipation,weakness,6,0
+constipation,depression,7,0
+constipation,loss of appetite,11,0
+constipation,chills,6,0
+constipation,constipation,0,1
+constipation,seizures,3,0
+seizures,fever,24,0
+seizures,headache,36,0
+seizures,vomiting,36,0
+seizures,fatigue,17,0
+seizures,nausea,23,0
+seizures,diarrhea,5,0
+seizures,swelling,8,0
+seizures,cough,9,0
+seizures,rash,5,0
+seizures,abdominal pain,4,0
+seizures,shortness of breath,12,0
+seizures,weight loss,5,0
+seizures,itching,3,0
+seizures,sores,3,0
+seizures,bleeding,7,0
+seizures,muscle pain,7,0
+seizures,dizziness,17,0
+seizures,joint pain,4,0
+seizures,anxiety,7,0
+seizures,weakness,14,0
+seizures,depression,7,0
+seizures,loss of appetite,5,0
+seizures,chills,3,0
+seizures,constipation,3,0
+seizures,seizures,0,1
